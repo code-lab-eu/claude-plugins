@@ -15,13 +15,14 @@ names. Where the plan's own execution model differs from this skill on
 sub-agents, commits or decisions, this skill applies.
 
 Before the run, check that the plan gives each phase its scope and verification
-commands, and gives the branch and the commit message form: committing each
-approved phase in that form is the developer's instruction for this run. The
-plan's `Review:` entry selects the review mode: without one, the run pushes
-nothing and the developer reviews the branch locally; with
-`Review: merge request`, follow `${CLAUDE_SKILL_DIR}/merge-request-review.md` as
-well. Ask the developer for what is missing; from then on, the run does not stop
-for them.
+commands. Take the branch and the commit message form from the plan, or else
+from the repository's instructions, such as `AGENTS.md`, `CLAUDE.md` and the
+skills they name, or else from the git history: committing each approved phase
+in that form is the developer's instruction for this run. The plan's `Review:`
+entry selects the review mode: without one, the run pushes nothing and the
+developer reviews the branch locally; with `Review: merge request`, follow
+`${CLAUDE_SKILL_DIR}/merge-request-review.md` as well. Ask the developer for
+what is missing; from then on, the run does not stop for them.
 
 ## Decisions
 
