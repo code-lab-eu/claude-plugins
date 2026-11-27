@@ -67,11 +67,13 @@ outweighs it.
 
 List only the options that are worth considering: those that fit what is already
 settled or that the developer described, and that the facts found do not rule
-out. Never add an option, pro or con for balance or completeness. Check every
-pro and con against the code, and against the tools that implement the option,
-before listing it. Weigh every option, pro and con by one measure: the highest
-possible quality of the result. Implementation effort counts only where it
-affects that quality.
+out. Never add an option, pro or con for balance or completeness. An option is
+without a con only when no other option has a pro it lacks; it is then the only
+one worth considering, presented alone with `- Cons: none`. Check every pro and
+con against the code, and against the tools that implement the option, before
+listing it. Weigh every option, pro and con by one measure: the highest possible
+quality of the result. Implementation effort counts only where it affects that
+quality.
 
 Then check every pro and con against the other options. A pro or con is a
 difference between the options: something one option has and another option
