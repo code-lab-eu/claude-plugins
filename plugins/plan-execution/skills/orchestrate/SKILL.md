@@ -14,15 +14,19 @@ it is checked; the rules of the stack come from the plan and the skills it
 names. Where the plan's own execution model differs from this skill on
 sub-agents, commits or decisions, this skill applies.
 
-Before the run, check that the plan gives each phase its scope and verification
-commands. Take the branch and the commit message form from the plan, or else
-from the repository's instructions, such as `AGENTS.md`, `CLAUDE.md` and the
-skills they name, or else from the git history: committing each approved phase
-in that form is the developer's instruction for this run. The plan's `Review:`
-entry selects the review mode: without one, the run pushes nothing and the
-developer reviews the branch locally; with `Review: merge request`, follow
-`${CLAUDE_SKILL_DIR}/merge-request-review.md` as well. Ask the developer for
-what is missing; from then on, the run does not stop for them.
+Before the run, check that the plan gives each phase its scope; ask the
+developer only when it does not, and from then on the run does not stop for
+them. Take what else the run needs and the plan does not give from the
+repository, without asking: the verification commands, the commit message form,
+the merge request's target, and the branch, which is never the default branch or
+the target, with the base to create it from. The sources are the repository's
+instructions, such as `AGENTS.md`, `CLAUDE.md` and the skills they name, its CI
+configuration, the checked-out branch, the existing branches and the git
+history. Committing each approved phase in that form on that branch is the
+developer's instruction for this run. The plan's `Review:` entry selects the
+review mode: without one, the run pushes nothing and the developer reviews the
+branch locally; with `Review: merge request`, follow
+`${CLAUDE_SKILL_DIR}/merge-request-review.md` as well.
 
 ## Decisions
 
