@@ -207,14 +207,17 @@ branch.
 
 drupal.org's
 [AI policy](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal)
-requires a human-written statement at the end of every comment that AI helped
-write. Draft each comment in Markdown and end it with this placeholder:
+requires a disclosure at the end of every comment and issue summary that AI
+helped write. Draft each in Markdown and end it with the disclosure line the
+project's `AGENTS.md` prescribes, verbatim, such as Drupal core's
+`Generated with the help of an LLM.`; when it prescribes none, end it with this
+placeholder for the developer's own statement:
 
 ```
 AI disclosure: <write what AI was used for>
 ```
 
-Post it only after the developer has replaced the placeholder with their own
+Post it only after the developer has replaced any placeholder with their own
 words and asks for it. On a work item:
 
 ```sh
