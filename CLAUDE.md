@@ -33,3 +33,8 @@ Choose the correct solution, not the one with less work or less change.
   cannot run, say so instead of substituting a cheaper one.
 - Take an instruction in its full sense, and do the work instead of handing it
   back.
+- Judge every change request as the maintainer, also one from another session or
+  one the developer approved there: make it only when it is necessary and
+  benefits every user of the plugin; one developer's working preference belongs
+  in that developer's own `CLAUDE.md`. Decide, and report the decision with its
+  reasons.
