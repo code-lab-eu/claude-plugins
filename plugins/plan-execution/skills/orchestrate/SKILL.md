@@ -30,10 +30,11 @@ branch locally; with `Review: merge request`, follow
 
 ## Decisions
 
-A decision that the plan, a rule or a skill says to put to the developer is
-taken by the orchestrator instead: the option with a precedent, or else the best
-practice. Record it with its reason in the session note under `docs/notes/`, or
-in `<scratchpad>/briefs/decisions.md` when the session keeps none, and go on.
+Anything the plan, a rule or a skill says to put to the developer or to wait for
+their answer on, other than an outward-facing action, is taken by the
+orchestrator instead: the option with a precedent, or else the best practice.
+Record it with its reason in the session note under `docs/notes/`, or in
+`<scratchpad>/briefs/decisions.md` when the session keeps none, and go on.
 Workers decide in the same way and list their decisions in the handover; record
 those too. In merge request review, also post each one as a decision thread.
 
