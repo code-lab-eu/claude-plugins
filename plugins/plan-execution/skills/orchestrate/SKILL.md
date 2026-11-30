@@ -81,10 +81,11 @@ brings back its whole context, and a resumed agent's commit was blocked twice.
    numbered findings.
 3. On findings, a new worker gets them verbatim with the orchestrator's notes
    (below) and hands over; go back to step 2.
-4. On `APPROVED`, a commit agent (sonnet, low effort) stages the phase's files,
-   checks with `git status` that nothing of the phase is left unstaged and
-   nothing else is staged, and commits in the plan's message form with plain
-   `git commit -m '<summary>' -m '<body>'`.
+4. On `APPROVED`, a commit agent (sonnet, low effort) commits the phase's files
+   by path, in the run's message form, with `git add` for its new files and
+   plain `git commit -m '<summary>' -m '<body>' -- <files>`, which leaves the
+   rest of the index as it is; `git show --stat HEAD` confirms that the commit
+   holds exactly the phase's files.
 5. In merge request review, push the phase when it is due and no pipeline runs,
    and wait for its pipeline in the background; a red pipeline starts a pipeline
    round.
