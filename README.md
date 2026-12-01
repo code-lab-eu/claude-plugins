@@ -98,6 +98,7 @@ core uses.
 | `drupal-contrib:issue-development` skill | Develops a change for a drupal.org issue in its issue fork. |
 | `drupal-contrib:issue-review` skill | Reviews the merge request of a drupal.org issue. |
 | `drupal-contrib:wait-pipeline` skill | Waits for a merge request's pipeline after a push. |
+| `drupal-contrib:advance-patches` skill | Advances the upstream issues behind a Drupal project's composer patches. |
 
 Requires DDEV, and `glab` for the issue skills.
 

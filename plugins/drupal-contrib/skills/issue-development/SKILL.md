@@ -8,7 +8,8 @@ description: Develops a change for a drupal.org issue in its public issue fork, 
 The merge request branch is shared history: it holds the commits of everyone who
 worked on the issue, and many contributors may be working from it. Every commit
 already on the fork's branch stays as it is. New commits go on top of the fork's
-remote head, so each push is a fast-forward.
+remote head, so each push is a fast-forward. The one exception is a
+[reroll](#reroll) of a merge request that conflicts with its target branch.
 
 Asking for an iteration, a change or a backport on an issue is the developer's
 instruction to commit it and push it to the fork as the steps below describe:
@@ -159,6 +160,35 @@ Comments are posted under the developer's account; see [Comments](#comments).
    `drupal-contrib:wait-pipeline`. The step is done when the pipeline succeeds.
    When it fails, fix the failing job in a new commit.
 
+## Reroll
+
+When the merge request conflicts with its target branch, rebase the branch onto
+the target and push it with a lease on the head you fetched, per drupal.org's
+[Rebase a merge request](https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/rebase-a-merge-request).
+A merge request that is only behind its target, without a conflict, is not
+rebased.
+
+```sh
+git fetch <project>-<number>
+git fetch git@git.drupal.org:project/<project>.git <target>
+git switch <branch>
+git merge --ff-only <project>-<number>/<branch>
+git rebase FETCH_HEAD
+git push --force-with-lease=<branch>:$(git rev-parse <project>-<number>/<branch>) \
+  <project>-<number> <branch>
+```
+
+The fast-forward puts the local branch on the fork's head; it fails when the
+branch holds commits that are not on the fork yet: push those first, per step 6.
+Resolving a conflict is writing code: load `drupal-contrib:drupal-upstream-code`
+before the first one, keep the merge request's behaviour, and run the tests the
+conflicting files have. A commit that comes out empty, because the target
+already holds its change, is dropped; name it in the comment. A rejected push
+means someone pushed after your fetch: start again from the fetch. GitLab keeps
+the earlier versions of the merge request. Then follow step 9, and draft a
+comment that says the merge request is rebased onto `<target>`, with each
+conflict and how it was resolved.
+
 ## Backport to another branch
 
 When the developer asks for the change on another branch, such as `2.x`, the
@@ -208,14 +238,28 @@ branch.
 drupal.org's
 [AI policy](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/policy-on-the-use-of-ai-when-contributing-to-drupal)
 requires a disclosure at the end of every comment and issue summary that AI
-helped write. Draft each in Markdown and end it with the disclosure line the
-project's `AGENTS.md` prescribes, verbatim, such as Drupal core's
-`Generated with the help of an LLM.`; when it prescribes none, end it with this
-placeholder for the developer's own statement:
+helped write. Draft each in the format of where it is posted:
+
+- **An issue on drupal.org** takes HTML through a line-break filter, not
+  Markdown, per drupal.org's
+  [text format tips](https://www.drupal.org/filter/tips): paragraphs separated
+  by a blank line, `<code>` for code, `<a href="…">` for a merge request,
+  `[#<number>]` for an issue and `[#<number>-<comment>]` for a comment. Save the
+  draft as a `.html` file.
+- **A work item, or a thread on a merge request**, takes GitLab Markdown. Save
+  the draft as a `.md` file.
+
+End each draft with the disclosure line the project's `AGENTS.md` prescribes,
+verbatim, such as Drupal core's `Generated with the help of an LLM.`; when it
+prescribes none, end it with this placeholder for the developer's own statement:
 
 ```
 AI disclosure: <write what AI was used for>
 ```
+
+A review is one post: its inline threads on the merge request carry no
+disclosure of their own, as reviewers on GitLab do not repeat it per thread; the
+review's issue comment carries it.
 
 Post it only after the developer has replaced any placeholder with their own
 words and asks for it. On a work item:
@@ -226,9 +270,16 @@ GITLAB_HOST=git.drupalcode.org glab issue note <number> -R project/<project> \
 ```
 
 The command prints the comment's URL. Report it. On an issue on drupal.org, the
-developer posts it.
+developer posts it: drupal.org has no API to post a comment or change an issue.
+
+On a work item, only a project member may change its `state::` label or its
+description; anyone else gets a 403, in the web interface as well. A contributor
+signals Needs work and Needs review through the merge request's Draft and Ready
+state, and puts a proposed description change in a comment for the maintainer.
 
 ## Never
 
-- Force-push to the fork, or rebase the merge request onto the target branch.
-- Amend, squash, rebase or drop a commit that is already on the fork.
+- Force-push to the fork, or rebase the merge request onto the target branch,
+  other than a [reroll](#reroll).
+- Amend, squash, rebase or drop a commit that is already on the fork, other than
+  a [reroll](#reroll).

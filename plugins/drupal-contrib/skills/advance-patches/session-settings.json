@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(git push:*)",
+      "Bash(glab issue note:*)",
+      "Bash(glab issue update:*)",
+      "Bash(glab mr create:*)",
+      "Bash(glab mr note:*)",
+      "Bash(glab mr update:*)",
+      "Bash(glab mr approve:*)",
+      "Bash(glab api -X:*)",
+      "Bash(glab api --method:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab issue note:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab issue update:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab mr create:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab mr note:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab mr update:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab mr approve:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab api -X:*)",
+      "Bash(GITLAB_HOST=git.drupalcode.org glab api --method:*)"
+    ]
+  }
+}
