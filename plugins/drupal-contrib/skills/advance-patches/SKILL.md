@@ -37,6 +37,10 @@ patches, and changes nothing upstream itself:
   is the same as on drupal.org.
 - The directory that holds the upstream checkouts: from the developer's
   instructions, such as their `CLAUDE.md`. When they name none, ask.
+- The limit of active issue sessions: from the developer's instructions; 3 when
+  they set none. A session is active from its start until the developer has
+  posted or dropped its drafts. The developer's review is the bottleneck: the
+  limit keeps work ready for review without a backlog that waits on them.
 
 ## 1. Survey
 
@@ -85,28 +89,41 @@ a count per next step.
 
 ## 2. Select
 
-The developer picks the issues to advance in this run. Rows whose next step is
-to wait get no session. Steps in the Drupal project alone, such as carrying the
-fixing commit or a newer version, go to [Collect](#4-collect) directly.
+The developer picks the issues to advance in this run, in the order to start
+them. Rows whose next step is to wait get no session. Steps in the Drupal
+project alone, such as carrying the fixing commit or a newer version, go to
+[Collect](#4-collect) directly.
 
 ## 3. Start the issue sessions
 
 One session per issue, in its own git worktree of the upstream project's
 checkout, `<checkouts>/<project>`: a background session edits only inside a
 worktree, and the worktrees let the issues of one project run in parallel while
-the checkout itself stays as the developer left it. For each issue:
+the checkout itself stays as the developer left it.
 
-1. Clone a missing checkout from `git@git.drupal.org:project/<project>.git`, and
-   ask the developer to start `claude` in it once to trust it: `claude --bg`
-   refuses a directory that is not trusted. Add `.advance-patches/` and
-   `.claude/worktrees/` to its `.git/info/exclude`.
+Before the first session, clone each missing checkout of the selection from
+`git@git.drupal.org:project/<project>.git`, and add `.advance-patches/` and
+`.claude/worktrees/` to its `.git/info/exclude`. `claude --bg` refuses a
+directory that is not trusted, and the trust cannot be read beforehand: list
+every checkout of the selection for the developer at once, and ask them to start
+`claude` once in each one they have not trusted yet.
+
+Start the selected issues in their order until the [limit](#before-you-start) of
+active sessions is reached; [Collect](#4-collect) starts the next one. For each
+issue:
+
+1. Find the coordinator's session name, for the issue session's report: the
+   first line of `ListAgents`.
 2. Decide the developer's role on the issue per [Roles](#roles): whether they
    may set RTBC, and why.
 3. Write the brief to `<checkout>/.advance-patches/<number>.md`, from
-   `${CLAUDE_SKILL_DIR}/session-prompt.md` with each `{{…}}` filled: the step,
-   the survey's facts for the issue (status, merge request and version, the
-   remarks or threads the step addresses, with links), the role, and the skill,
-   `issue-review` for a review and `issue-development` for any change.
+   `${CLAUDE_SKILL_DIR}/session-prompt.md` with each `{{…}}` filled: the patch
+   entry, the step, the survey's facts for the issue (status, merge request and
+   version, the remarks or threads the step addresses, with links), the role,
+   the skill, `issue-review` for a review and `issue-development` for any
+   change, and the coordinator's session name. Quote a reviewer's remark with
+   its link and ask for the step; never prescribe the solution to it. Every
+   other fact in the brief is one read from its source, not an assumption.
 4. A substantive step, such as tests for Needs tests or a remark that changes
    behaviour across files, runs through `plan-execution:orchestrate`, for a
    fresh reviewer before the developer sees the change. Write the plan to
@@ -114,8 +131,9 @@ the checkout itself stays as the developer left it. For each issue:
    with the issue branch and the plain commit message form of
    `drupal-contrib:issue-development` step 5, and one phase per remark or
    requested change, each with the project's tests and the checks its GitLab CI
-   runs as verification commands. No `Review:` entry: the pushes wait for the
-   developer.
+   runs as verification commands. A phase for a remark first verifies the
+   remark's premise on the local site, and stops to report when it does not
+   hold. No `Review:` entry: the pushes wait for the developer.
 5. Start the session in the worktree `<checkout>/.claude/worktrees/<number>`,
    with the brief or, for a substantive step, the plan:
 
@@ -144,7 +162,13 @@ Each session reports by `SendMessage`. For each report:
   [Patch entries](#patch-entries), and leave the change uncommitted for the
   developer.
 - Once the developer has posted or dropped every draft and the session's commits
-  are pushed, remove its worktree with `git worktree remove`.
+  are pushed, clean up its worktree: `ddev delete` in the worktree, then
+  `claude rm <id>` for every session that used it, the first one last.
+  `claude agents --json --all` lists them, also the finished ones. `claude rm`
+  removes the worktree; `git worktree remove` fails on the lock that
+  `claude --bg --worktree` holds. The session is no longer active: start the
+  next selected issue per
+  [Start the issue sessions](#3-start-the-issue-sessions).
 
 The run is done when every session has reported and every patch entry of the
 survey's steps is updated. Report per issue: what was done, the URLs of what was

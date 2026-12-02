@@ -88,6 +88,8 @@ on the local site.
    the issue summary is current, every discussion thread is resolved, the
    pipeline passes, each `Needs …` tag is done, and the review says what was
    reviewed and tested. A review that is not complete leaves Needs review. The
-   developer sets the status; on a work item it may need maintainer rights.
+   status is set on approval of the developer; on a work item, a contributor
+   sets it per [Comments](../issue-development/SKILL.md#comments) in
+   issue-development.
 5. Once the review is posted and the developer asks for the changes, make them
    with `drupal-contrib:issue-development`.

@@ -30,10 +30,12 @@ clean: it sees the skill and the task, never the evaluation.
    permission prompts.
 3. Find the worker with `ListAgents` and send it the task with `SendMessage`:
    the skill, its target, and a request to report back by `SendMessage` when it
-   is done or blocked, with what did not fit the skill. The message holds the
-   task only, never the evaluation. The run ends with the worker's report or the
-   developer's word; a worker is idle while a background command runs, so an
-   idle notice is not the end.
+   is done or blocked, with what did not fit the skill. When the skill starts
+   other sessions, such as with `claude --bg`, the message also says to pass
+   them the same `--plugin-dir` flags: a session started without them loads the
+   installed copy. The message holds the task only, never the evaluation. The
+   run ends with the worker's report or the developer's word; a worker is idle
+   while a background command runs, so an idle notice is not the end.
 4. When the worker reports, or the developer says the run is done, read the
    worker's transcript, the newest `.jsonl` file in
    `~/.claude/projects/<project path, with each character other than a letter or digit replaced by ->/`,
@@ -45,8 +47,10 @@ clean: it sees the skill and the task, never the evaluation.
 
 5. Evaluate the run against the skill: what went well, where it strayed, and
    what the developer had to correct. A change earns its place when it applies
-   to every run of the skill, not just this task; a problem the worker solved
-   unaided needs no instruction.
+   to every run of the skill, not just this task, and to every user of the
+   plugin: a correction that reflects the developer's own working preference
+   belongs in their `CLAUDE.md`. A problem the worker solved unaided needs no
+   instruction.
 6. Propose the changes to the developer, apply the ones they choose, and start
    the next run.
 

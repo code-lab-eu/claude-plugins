@@ -261,8 +261,14 @@ A review is one post: its inline threads on the merge request carry no
 disclosure of their own, as reviewers on GitLab do not repeat it per thread; the
 review's issue comment carries it.
 
+Never cite a line number in a comment's text: GitLab's diff views number the
+lines of a merge request differently. Anchor a comment on its line as an inline
+thread instead, and name a place in a file by its function or method.
+
 Post it only after the developer has replaced any placeholder with their own
-words and asks for it. On a work item:
+words and asks for it. Before posting, read the comments posted since the draft
+was written: a new one, such as the developer's own reply, can overtake it. On a
+work item:
 
 ```sh
 GITLAB_HOST=git.drupalcode.org glab issue note <number> -R project/<project> \
@@ -272,10 +278,18 @@ GITLAB_HOST=git.drupalcode.org glab issue note <number> -R project/<project> \
 The command prints the comment's URL. Report it. On an issue on drupal.org, the
 developer posts it: drupal.org has no API to post a comment or change an issue.
 
-On a work item, only a project member may change its `state::` label or its
-description; anyone else gets a 403, in the web interface as well. A contributor
-signals Needs work and Needs review through the merge request's Draft and Ready
-state, and puts a proposed description change in a comment for the maintainer.
+On a work item, only a project member may change its labels or its description
+directly; anyone else gets a 403, in the web interface as well. A contributor
+changes the `state::` label with a drupalbot command in a comment, posted the
+same way, such as for Needs review:
+
+```
+/do:label ~state::needsReview
+/do:unlabel ~state::needsWork
+```
+
+A contributor puts a proposed description change in a comment for the
+maintainer.
 
 ## Never
 
