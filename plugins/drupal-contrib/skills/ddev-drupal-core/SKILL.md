@@ -71,3 +71,7 @@ functional JavaScript and Nightwatch tests.
   `composer.json` and `composer.lock`.
 - Copy another checkout's `.ddev/`, `vendor/` or `composer.local.json` into this
   one: each holds paths and settings of that checkout.
+- Export, import, snapshot or copy the site's database, or keep one for a later
+  task: it holds only test data, and every change must work on a fresh install.
+  Count no existing site's state in favour of an option, such as where to run a
+  task.

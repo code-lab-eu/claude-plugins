@@ -93,8 +93,14 @@ the developer.
 
 Tests run with the project's own tooling. When the clone has no local site yet
 and the drupal-contrib plugin is installed, set one up with
-`drupal-contrib:ddev-drupal-contrib`, and install Drupal in it with
-`drupal-contrib:install-site` when a step needs the site in a browser.
+`drupal-contrib:ddev-drupal-contrib`. When a step needs the site in a browser,
+install a fresh one with `drupal-contrib:install-site`, also after rebuilding
+the site for another branch, and add what the reproduction steps name.
+
+The local database is disposable: the fix must work on a fresh install, and
+reproduction steps state everything a reader needs on one. Never export, import
+or snapshot a database or carry one over from another clone, and never count an
+existing site's state in favour of where to work.
 
 ## Eligibility
 

@@ -86,5 +86,7 @@ project tracks is changed.
 
 - Commit or push a setup file, or add one to the project's `.gitignore`.
 - Leave a dependency for the local site in the project's `composer.json`.
+- Import or copy another checkout's database into this site: install a fresh one
+  with `drupal-contrib:install-site`, which holds the database rules.
 - Change the project's CI, PHPUnit, PHPCS or PHPStan configuration to suit the
   local site.

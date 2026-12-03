@@ -26,8 +26,9 @@ The process and its rules:
    in the project's environment. The test stays uncommitted until the fix, which
    commits it with the code. An effect that shows only in a browser, such as a
    script running, is observed by following the steps on the local site with the
-   chrome-devtools-mcp plugin's tools. When a complete attempt does not
-   reproduce the report, that is the finding.
+   chrome-devtools-mcp plugin's tools, on a fresh install as described under
+   Environment in `workflow.md`. When a complete attempt does not reproduce the
+   report, that is the finding.
 5. Search the project for the same pattern elsewhere, and reproduce each
    occurrence the same way.
 6. When a reproduced vulnerability is eligible, score the risk on all six

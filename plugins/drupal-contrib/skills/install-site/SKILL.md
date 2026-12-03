@@ -14,8 +14,11 @@ changes in the end.
 
 - `git diff --quiet composer.json` succeeds: adding a package restores
   `composer.json` from git, which would discard local changes to it.
-- When `ddev drush status --field=bootstrap` prints `Successful`, the site is
-  already installed. Keep it and skip step 2: a new install wipes the site.
+- The site's database is disposable: it holds only test data, and every change
+  must work on a fresh install. Run step 2 at the start of each task that needs
+  the site, also when `ddev drush status --field=bootstrap` prints `Successful`,
+  then add the configuration and content the task's steps name. Within the task,
+  keep the site it installed.
 
 ## Steps
 
@@ -67,3 +70,11 @@ in each `ddev composer require`.
 Verify with `git status --porcelain`, which lists no file that it did not list
 before, and `ddev drush pm:list --status=enabled --filter=<module>`, which lists
 each module.
+
+## Never
+
+- Export, import or snapshot the database (`ddev export-db`, `ddev import-db`,
+  `ddev snapshot`), copy one from another checkout, or keep one for a later
+  task.
+- Count an existing site's state in favour of an option, such as where to run a
+  task: a fresh install with the task's steps recreates it.
