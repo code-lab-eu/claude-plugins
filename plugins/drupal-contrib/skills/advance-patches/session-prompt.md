@@ -12,9 +12,10 @@ What the survey found: {{FACTS}}
 Role: {{ROLE}}
 
 1. When the step runs or changes code, such as a review, a test or a fix, set up
-   a local site for this worktree with `drupal-contrib:ddev-drupal-contrib`, as
-   a DDEV project of its own named `{{PROJECT}}-{{NUMBER}}`, with each `_`
-   replaced by `-`, as DDEV rejects `_` in a project name.
+   a local site for this worktree, as a DDEV project of its own named
+   `{{PROJECT}}-{{NUMBER}}` with each `_` replaced by `-`: with
+   `drupal-contrib:ddev-drupal-core` for Drupal core, and with
+   `drupal-contrib:ddev-drupal-contrib` for any other project.
 2. Do the step with `drupal-contrib:{{SKILL}}`, and the skills it loads. A
    reviewer's remark is a claim to check: verify its premise before you act on
    it, and report when it does not hold.

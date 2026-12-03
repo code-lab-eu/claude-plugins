@@ -16,8 +16,9 @@ on the local site.
   `drupal-contrib:issue-development` *Reroll*. One that is only behind its
   target is tested with the target merged into the local branch, which is not
   pushed.
-- The local site from `drupal-contrib:ddev-drupal-contrib` runs the project's
-  tests.
+- The local site runs the project's tests: from
+  `drupal-contrib:ddev-drupal-core` for Drupal core, from
+  `drupal-contrib:ddev-drupal-contrib` for any other project.
 
 ## Steps
 
@@ -32,14 +33,16 @@ on the local site.
 2. Test the merge request and its side effects on the local site. Run the
    project's tests on the merge request's branch and on the target branch.
    Confirm each finding with a throwaway test in `web/scratch/`, which
-   ddev-drupal-contrib excludes from git and DDEV mounts in the container:
+   ddev-drupal-contrib excludes from git and DDEV mounts in the container, or in
+   `scratch/` in a core checkout, which ddev-drupal-core excludes:
 
    ```sh
    ddev phpunit web/scratch/<Name>Test.php -c web/core/phpunit.xml.dist
+   ddev phpunit scratch/<Name>Test.php
    ```
 
    The step is done when every finding is confirmed by a test or a command.
-   Delete `web/scratch/` once the review is posted.
+   Delete the scratch directory once the review is posted.
 3. Draft the review, following
    [Comments](../issue-development/SKILL.md#comments) in issue-development, as
    one inline thread on the merge request per finding on a line, and one comment

@@ -92,6 +92,7 @@ core uses.
 | Component | Purpose |
 |---|---|
 | `drupal-contrib:ddev-drupal-contrib` skill | Sets up a local DDEV site for a contrib checkout. |
+| `drupal-contrib:ddev-drupal-core` skill | Sets up a local DDEV site for a Drupal core checkout. |
 | `drupal-contrib:install-site` skill | Installs Drupal on the local site. |
 | `drupal-contrib:drupal-upstream-code` skill | Writes code in the form Drupal core uses. |
 | `drupal-contrib:issue-queue` skill | Manages a project's issues on git.drupalcode.org. |
