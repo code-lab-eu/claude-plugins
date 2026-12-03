@@ -27,7 +27,18 @@ https://www.drupal.org/drupal-security-team/security-team-procedures/drafting-a-
    - **Reported by**, **Fixed by:** drupal.org usernames.
 3. The maintainer fills the form from that text and saves the draft. When the
    chrome-devtools-mcp plugin is installed, offer to fill the form in the
-   maintainer's logged-in browser instead, and leave saving to the maintainer.
+   maintainer's logged-in browser instead, and leave saving to the maintainer:
+   - When drupal.org answers with a "Client Challenge" CAPTCHA, ask the
+     maintainer to solve it in the open tab, and continue once the form shows.
+   - **Security risk:** open "Show Risk calculator" and set its six selects;
+     they write the vector, such as
+     `AC:Basic/A:User/CI:Some/II:Some/E:Theoretical/TD:Uncommon`, into the
+     field.
+   - **Reported by**, **Fixed by:** enter the usernames in the field's "user
+     names" input and press its "Update" button, which generates the credit list
+     in the text area below it.
+   - **Description**, **Solution:** the text replaces the template that prefills
+     these Filtered HTML text areas.
 4. Post the advisory link in the work item.
 
 Done when the advisory link is in the work item.
