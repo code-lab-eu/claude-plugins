@@ -34,7 +34,10 @@ document or work around it.
 Put one decision per message, in the chat text, never with the AskUserQuestion
 tool. This format replaces the question format of any other skill. A decision
 stays open until the developer picks an option; a question or remark about it
-does not settle it.
+does not settle it. Check a remark against the facts like any pro or con. When
+it corrects or adds a pro or con, weigh every option again; the recommendation
+follows from that weighing, and the reply names the correction and says whether
+the recommendation stands.
 
 ```
 <The decision and why it matters now: what depends on it, what is already settled that leads to it, and the facts found that bear on it. When the decision fixes a defect, the failing sequence step by step.>
