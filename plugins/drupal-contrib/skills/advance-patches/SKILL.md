@@ -206,7 +206,7 @@ Take the first row that matches.
 | Postponed (maintainer needs more info) | Answer the question with what the project shows, such as steps to reproduce. |
 | Only patches, no merge request | Open a merge request from the latest patch, which drupal.org lists as a way to [get an issue addressed sooner](https://www.drupal.org/docs/develop/issues/issue-procedures-and-etiquette/getting-an-issue-addressed-sooner): minor work. |
 | Merge request conflicts with its target | Reroll per `drupal-contrib:issue-development` *Reroll*: minor work. |
-| Pipeline fails | Fix the failing job. Coding standards and static analysis fixes are minor work. |
+| Pipeline fails, with errors in files the merge request changes or in a job the target branch's latest pipeline passes | Fix the failing job. Coding standards and static analysis fixes are minor work. A failure the target branch has as well is the target's: report it, with no step for the merge request. |
 | Needs work, with remarks from someone else that are not addressed | Address the remarks, then set Needs review. |
 | Needs work after our review | Wait for the author, and report their last activity: a takeover is the developer's call, and makes us an author. |
 | Needs review, and we are not its main author | Review it with `drupal-contrib:issue-review`. |

@@ -22,6 +22,14 @@ project tracks is changed.
   of the same module, add a suffix, as in `<machine-name>-security`, or
   `<machine-name>-2x` for a worktree of `2.x`. In a project that tracks
   `.ddev/`, set the name with `name:` in `.ddev/config.local.yaml`.
+- DDEV finds a project by walking up from the current directory to the first
+  `.ddev/`. In a worktree nested in a checkout that has a DDEV project, such as
+  `<checkout>/.claude/worktrees/<name>`, `ddev config` would reconfigure the
+  parent project. Create the worktree's own `.ddev/config.yaml` first:
+
+  ```sh
+  mkdir -p .ddev && printf 'name: %s\n' <machine-name>-<suffix> > .ddev/config.yaml
+  ```
 
 ## Steps
 
