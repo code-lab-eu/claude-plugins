@@ -45,9 +45,12 @@ reviews every draft before it is filed.
    Report each match with its number, title, state and version label. A closed
    match may have fixed the problem on another branch: a change that ports it is
    a backport of that issue. The step is done when every term is searched.
-2. Draft the issue in Drupal's issue summary template, with `###` headings:
-   Problem/Motivation, Steps to reproduce (for a bug), Proposed resolution,
-   Remaining tasks, User interface changes, API changes, Data model changes.
+2. Draft the issue in Drupal's issue summary template, with a `###` heading for
+   each section that carries content: Problem/Motivation and Proposed resolution
+   always; Steps to reproduce, Remaining tasks, User interface changes, API
+   changes and Data model changes only when the issue has something to say under
+   them. Size the summary to the change: for a lint or CI fix, a few sentences
+   under each heading.
    - A backport names its original issue and commit in the title or the first
      sentence.
    - Cite code as `path:line`, and state each fact with how it was checked.
