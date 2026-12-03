@@ -48,6 +48,22 @@ For each patch entry, collect the facts below into one table, one row per entry.
 Read every source; a status from the patch description or an earlier run is
 stale.
 
+Find the issue of each entry first, then collect the upstream facts of every
+issue at once with the survey script, into a directory in the scratchpad:
+
+```sh
+python3 -I ${CLAUDE_SKILL_DIR}/survey.py <directory> <project>:<number> ...
+```
+
+It writes `<project>-<number>.json` per issue: the queue, the issue with its
+status, summary and every comment, and each merge request with how it was found
+(from the issue fork, related to the work item, or mentioning the number), its
+versions, commits, merge status, commits behind its target, head pipeline,
+unresolved threads and approvals, whether its target branch has CI and that
+branch's latest pipeline, and for a merged one the fixing commit and the
+releases that contain it. A line marked `FAILED` names an issue to read by hand,
+per the sources below.
+
 - **Entry:** the package, the version in `composer.lock`, the description, and
   the source: a fixing commit's `.diff`, a merge request diff URL, a patch file
   on drupal.org, or a file in the project with its header.
@@ -64,11 +80,13 @@ stale.
   `field_issue_assigned`, `changed`, and the comments, each at
   `https://www.drupal.org/api-d7/comment/<id>.json`. On a work item, read it per
   `drupal-contrib:issue-development` step 1; the status is its `state::` label.
-- **Merge requests:** each merge request whose source branch starts with
-  `<number>-`, with its state, author, latest version
-  (`.../merge_requests/<iid>/versions`), `detailed_merge_status`, head pipeline
-  status, and the unresolved review threads with their last note. Note patches
-  attached to the issue after the last merge request version.
+- **Merge requests:** each merge request from the issue fork
+  `issue/<project>-<number>`, whatever its branch, with its state, author,
+  latest version (`.../merge_requests/<iid>/versions`), `detailed_merge_status`,
+  head pipeline status, and the unresolved review threads with their last note.
+  A merge request that only mentions the number may belong to another issue:
+  read it before counting it. Note patches attached to the issue after the last
+  merge request version.
 - **Carried version:** which merge request version or patch the project carries,
   and whether newer work exists upstream.
 - **Fixed:** for a merged merge request, the fixing commit and the releases that
