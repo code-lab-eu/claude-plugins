@@ -46,3 +46,19 @@ report.
   throw an error in" are a different case), core 11.4.13.
 - Command:
   `grep -rhoE "argument is deprecated in drupal:[0-9.]+ and [a-z ]+ in" web/core --include=*.php | sed -E 's/[0-9.]+//' | sort | uniq -c`
+
+### Narrowed return type on an override
+
+- Form: a full docblock without `{@inheritdoc}`, with the summary, `@param` and
+  `@return` written out.
+- Standard:
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#inheritdoc-documentation-inheritance
+  allows `{@inheritdoc}` only when the documentation is exactly the same as the
+  parent's, and as the only line in the docblock.
+- Count: not needed; the standard settles it. Core 12.0-dev (`main`, 2026-12-04)
+  has 30 docblocks in `core/lib` and `core/modules/*/src` with `@return` after
+  `{@inheritdoc}`, such as
+  `core/lib/Drupal/Core/TypedData/Plugin/DataType/Language.php:35-40`; they
+  deviate from the standard and are not a precedent.
+- Command:
+  `git grep -h -A3 '{@inheritdoc}' -- 'core/lib/*.php' 'core/modules/*/src/*.php' | grep -c -E '^\s*\* @return'`
