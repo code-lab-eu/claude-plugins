@@ -5,7 +5,7 @@
 #
 # For each worktree under `.claude/worktrees/` of the main checkout: removes
 # the worktree, with the session report inside it, and its local branch when
-# the branch is merged into `origin/master` and the worktree has no
+# the branch is merged into origin's default branch and the worktree has no
 # uncommitted changes. A finished Claude Code session in the worktree is
 # stopped first, and its worktree lock released. A worktree with a working or
 # blocked session is kept.
@@ -27,6 +27,10 @@ cd "$main"
 root="$main/.claude/worktrees"
 
 git fetch --quiet origin || die "git fetch origin failed"
+base=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD) || {
+  git remote set-head origin --auto >/dev/null 2>&1 &&
+    base=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD)
+} || die "cannot resolve origin's default branch"
 sessions=$(claude agents --json --all) || die "claude agents failed"
 
 # `git worktree list --porcelain` prints one block per worktree: a `worktree
@@ -56,8 +60,8 @@ for i in "${!paths[@]}"; do
     echo "kept $path detached HEAD"
     continue
   fi
-  if ! git merge-base --is-ancestor "refs/heads/$branch" origin/master; then
-    echo "kept $path $branch is not merged into origin/master"
+  if ! git merge-base --is-ancestor "refs/heads/$branch" "$base"; then
+    echo "kept $path $branch is not merged into $base"
     continue
   fi
   if [ -n "$(git -C "$path" status --porcelain)" ]; then
@@ -82,7 +86,7 @@ for i in "${!paths[@]}"; do
       and .pid != null) | .id' <<<"$sessions")
   git worktree unlock "$path" 2>/dev/null || true
   git worktree remove "$path" || die "git worktree remove $path failed"
-  # `-D`: the merge into `origin/master` is checked above. `-d` compares with
+  # `-D`: the merge into the default branch is checked above. `-d` compares with
   # the branch's upstream or the local HEAD instead, which lag behind after a
   # merged PR branch is deleted on GitHub.
   git branch --quiet -D "$branch" || die "git branch -D $branch failed"

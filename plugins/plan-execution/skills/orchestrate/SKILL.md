@@ -51,8 +51,12 @@ Create `<scratchpad>/briefs/` with:
 - `preamble.md`: the plan's shared sections (rules, references, execution
   model), copied verbatim with `sed -n '<first>,<last>p'`.
 - `phase-<n>.md`: each phase, copied verbatim the same way.
-- `worker-common.md` and `reviewer-common.md`: copies of the templates in
-  `${CLAUDE_SKILL_DIR}/briefs/`, with the project's facts filled in.
+- `worker-common.md`: a copy of `${CLAUDE_SKILL_DIR}/briefs/worker-common.md`,
+  with the project's facts filled in.
+- `reviewer-common.md`: the reviewer brief of `plan-execution:review-loop`,
+  which you load now, with the project's facts filled in. Its task is
+  `preamble.md` and the phase file the round's prompt names; its "Settled"
+  points are in that phase file.
 
 The briefs are the run's working copy of the plan; corrections and settled
 points go into them. A sub-agent prompt is then a few lines: the brief files to
@@ -78,31 +82,22 @@ the choice as a decision. Never resume a finished sub-agent with SendMessage: it
 brings back its whole context, and a resumed agent's commit was blocked twice.
 
 1. A worker implements the phase per `worker-common.md` and hands over.
-2. A reviewer reviews it per `reviewer-common.md` and returns `APPROVED` or
-   numbered findings.
-3. On findings, a new worker gets them verbatim with the orchestrator's notes
-   (below) and hands over; go back to step 2.
-4. On `APPROVED`, a commit agent (sonnet, low effort) commits the phase's files
+2. Review the phase per `plan-execution:review-loop`, with `reviewer-common.md`
+   as its brief. A new worker per findings round does the fixes and hands over.
+3. On `APPROVED`, a commit agent (sonnet, low effort) commits the phase's files
    by path, in the run's message form, with `git add` for its new files and
    plain `git commit -m '<summary>' -m '<body>' -- <files>`, which leaves the
    rest of the index as it is; `git show --stat HEAD` confirms that the commit
    holds exactly the phase's files.
-5. In merge request review, push the phase when it is due and no pipeline runs,
+4. In merge request review, push the phase when it is due and no pipeline runs,
    and wait for its pipeline in the background; a red pipeline starts a pipeline
    round.
-6. Start the next phase.
+5. Start the next phase.
 
-After each review, before the next sub-agent starts:
-
-- Add each class of defect the reviewer found, with its rule or counted
-  convention, to "What reviewers rejected" in `worker-common.md`.
-- When a finding reverses an earlier round, a brief or the plan, name the
-  instruction it overrides in the next prompt, and add the outcome to the phase
-  file under "Settled".
-- When a class of defect recurs, have the next worker sweep the whole class
-  across the phase's work at once, such as a map of every documented claim to
-  the test that covers it, instead of fixing the instance reported. Fixing one
-  instance per round kept one phase in review for 13 rounds.
+After each review, before the next worker starts, add each class of defect the
+reviewer found, with its rule or counted convention, to "What reviewers
+rejected" in `worker-common.md`. When a finding reverses a brief or the plan,
+name the instruction it overrides in the next worker's prompt.
 
 ## 4. Report
 

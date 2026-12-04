@@ -146,11 +146,13 @@ when they are present. With the chrome-devtools-mcp plugin installed,
 ### ticket-worktrees
 
 Runs one background Claude Code session per ticket, each in its own git worktree
-under `.claude/worktrees/<ticket>` on branch `<ticket>`. Open PRs labelled
+under `.claude/worktrees/<name>`. Open GitHub PRs labelled
 `gilfoyle:changes-requested` get a review session that commits, pushes, and
-requests a new review; tickets the developer names get a greenfield session that
-leaves its changes uncommitted, and commits or pushes only on the developer's
-instruction and approval.
+requests a new review. Tickets the developer names get a greenfield session that
+reads the ticket and picks its branch by the repository's rules and skills, has
+its change reviewed with `plan-execution:review-loop`, and either leaves the
+change uncommitted or, with `--publish`, commits, pushes and opens the merge
+request for the developer's review.
 
 | Component | Purpose |
 |---|---|
@@ -159,16 +161,17 @@ instruction and approval.
 | `scripts/launch-session.sh` | Starts a ticket session. |
 | `scripts/poll-sessions.sh` | Watches the ticket sessions. |
 | `scripts/prune-worktrees.sh` | Removes the worktrees of merged tickets. |
-| `prompts/fix.md`, `prompts/new.md` | The ticket session prompts. |
+| `prompts/` | The ticket session prompts. |
 
-Each repository adds `/.claude/worktrees/` to its `.gitignore`, and may provide
-an executable `scripts/worktree-setup.sh <main-checkout>` that prepares the
-worktree in its working directory, such as a virtualenv and local settings. The
-main checkout's copy runs, so branches without the script are set up too. Start
-the orchestrator session with `claude --model sonnet --effort low`.
+A repository may provide an executable
+`scripts/worktree-setup.sh <main-checkout>` that prepares the worktree in its
+working directory, such as a virtualenv and local settings. The main checkout's
+copy runs, so branches without the script are set up too. Start the orchestrator
+session with `claude --model sonnet --effort low`.
 
-Requires `gh` authenticated for the repository, `jq`, and the Phorge Conduit MCP
-server for greenfield tickets.
+Requires `jq`, `gh` authenticated for review fixes, and for greenfield tickets
+the plan-execution plugin and the tools or skills that read the repository's
+tracker.
 
 ### writing-for-agents
 
@@ -193,7 +196,9 @@ report. The plan and the skills it names carry the rules of the stack.
 | Component | Purpose |
 |---|---|
 | `plan-execution:orchestrate` skill | Executes the phases of a plan. |
-| `briefs/worker-common.md`, `briefs/reviewer-common.md` | Templates for the sub-agent briefs. |
+| `plan-execution:review-loop` skill | Reviews a change with fresh reviewers until one approves. |
+| `orchestrate/briefs/worker-common.md` | Template for the worker brief. |
+| `review-loop/reviewer-brief.md` | Template for the reviewer brief. |
 
 With the self-improvement-loop plugin installed, the decisions are recorded in
 its session note.

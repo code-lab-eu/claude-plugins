@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
 # Creates or updates the git worktree a ticket session works in.
 #
-# Usage: create-worktree.sh <ticket> <fix|new>
+# Usage: create-worktree.sh <name> <fix|new>
 #
-# The worktree is `.claude/worktrees/<ticket>` in the main checkout, on branch
-# <ticket>. `fix` checks out the existing branch `origin/<ticket>` of a PR
-# under review, or fast-forwards a worktree that already exists. `new` starts
-# the branch from `origin/master`. The repository's `info/exclude` gets the
-# entry that keeps the session report, `.ticket-report.md` in the worktree,
-# out of git. Afterwards the main checkout's
+# The worktree is `.claude/worktrees/<name>` in the main checkout. `fix`
+# checks out branch <name>, the existing branch `origin/<name>` of a PR under
+# review, or fast-forwards a worktree that already exists. `new` creates the
+# worktree detached at the head of origin's default branch; the ticket
+# session switches to the ticket's branch by the repository's rules. The
+# repository's `info/exclude` gets the entries that keep the worktrees and the
+# session report, `.ticket-report.md` in the worktree, out of git, so the
+# repository's own files stay unchanged. Afterwards the main checkout's
 # `scripts/worktree-setup.sh <main-checkout>`, when present and executable,
 # runs with the worktree as the working directory. The main checkout's copy
 # is used because branches made before the script was added do not have it.
@@ -22,10 +24,11 @@ die() {
   exit 1
 }
 
-[ "$#" -eq 2 ] || die "usage: create-worktree.sh <ticket> <fix|new>"
+[ "$#" -eq 2 ] || die "usage: create-worktree.sh <name> <fix|new>"
 ticket=$1
 mode=$2
-[[ $ticket =~ ^T[0-9]+$ ]] || die "ticket '$ticket' does not match T<number>"
+[[ $ticket =~ ^[A-Za-z0-9][A-Za-z0-9._-]*$ ]] ||
+  die "name '$ticket' is not letters, digits, '.', '_' and '-'"
 [[ $mode == fix || $mode == new ]] || die "mode '$mode' is not fix or new"
 
 common_dir=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null) ||
@@ -83,21 +86,26 @@ if [ "$mode" = fix ]; then
       "origin/$ticket" >&2 || die "$ticket: git worktree add failed"
   fi
 else
-  ! $remote_exists || die "$ticket: origin/$ticket already exists"
-  ! $local_exists || die "$ticket: local branch $ticket already exists"
   [ ! -e "$worktree" ] || die "$ticket: $worktree already exists"
-  # `--no-track` keeps `origin/master` from becoming the branch's upstream.
-  git worktree add --quiet --no-track -b "$ticket" "$worktree" \
-    origin/master >&2 || die "$ticket: git worktree add failed"
+  # `origin/HEAD` names origin's default branch; a clone sets it, a remote
+  # added later does not.
+  base=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD) || {
+    git remote set-head origin --auto >/dev/null 2>&1 &&
+      base=$(git symbolic-ref --quiet --short refs/remotes/origin/HEAD)
+  } || die "cannot resolve origin's default branch"
+  git worktree add --quiet --detach "$worktree" "$base" >&2 ||
+    die "$ticket: git worktree add failed"
 fi
 
-# The ticket session writes its report to `.ticket-report.md` at the root of
-# its worktree. The repository's `info/exclude`, which all its worktrees
-# share, keeps the report out of `git status` and out of commits.
+# The repository's `info/exclude`, which all its worktrees share, keeps the
+# worktrees out of the main checkout's `git status`, and the report the ticket
+# session writes to `.ticket-report.md` at the root of its worktree out of
+# `git status` and out of commits.
 exclude="$common_dir/info/exclude"
 mkdir -p "$common_dir/info"
-grep -qxF "/.ticket-report.md" "$exclude" 2>/dev/null ||
-  echo "/.ticket-report.md" >>"$exclude"
+for entry in /.claude/worktrees/ /.ticket-report.md; do
+  grep -qxF "$entry" "$exclude" 2>/dev/null || echo "$entry" >>"$exclude"
+done
 
 setup="$main/scripts/worktree-setup.sh"
 if [ -x "$setup" ]; then

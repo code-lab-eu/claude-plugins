@@ -37,7 +37,7 @@
     },
     {
       "name": "plan-execution",
-      "description": "Executes a phased plan unattended with worker and reviewer sub-agents.",
+      "description": "Executes a phased plan unattended with worker and reviewer sub-agents, and reviews unattended changes with fresh reviewers.",
       "source": "./plugins/plan-execution"
     }
   ]

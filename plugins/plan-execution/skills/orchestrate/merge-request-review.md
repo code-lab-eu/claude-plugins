@@ -80,10 +80,10 @@ fix:
    `gh run view <id> --log-failed`.
 2. Let the phase in progress run until its commit, start no other, and switch to
    the pushed commit: `git switch --detach <pushed sha>`.
-3. Handle the failures as review findings, by steps 3, 2 and 4 of "Run each
-   phase": a new worker, fresh reviewers until one approves, and a new commit.
-   Push the fix by its SHA, `git push origin <fix sha>:refs/heads/<branch>`, and
-   wait for its pipeline. Red again: another pipeline round, on top of the fix.
+3. Handle the failures as review findings, by steps 2 and 3 of "Run each phase":
+   a new worker, fresh reviewers until one approves, and a new commit. Push the
+   fix by its SHA, `git push origin <fix sha>:refs/heads/<branch>`, and wait for
+   its pipeline. Red again: another pipeline round, on top of the fix.
 4. Green: rebase the phases committed since the pushed commit onto the fix,
    which also switches back to the branch:
    `git rebase --onto <fix sha> <pushed sha> <branch>`. On a conflict in a
@@ -92,8 +92,8 @@ fix:
    onto), rerun the commands of the replayed phase that generate the file,
    `git add` it and `git rebase --continue`. A conflict in any other file is a
    finding of the replayed phase: a worker resolves it and a reviewer approves
-   it, by steps 3 and 2 of "Run each phase", before `git rebase --continue`.
-   Then go on as on a green pipeline.
+   it, by step 2 of "Run each phase", before `git rebase --continue`. Then go on
+   as on a green pipeline.
 
 The worker rejects a failure the branch does not cause, with its evidence: the
 same job fails on the target branch's latest pipeline, or the job log shows an

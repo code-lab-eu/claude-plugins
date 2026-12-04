@@ -9,6 +9,12 @@
 # reads in a row is reported once as `missing`. Exits when every session is
 # `done`, `failed`, `stopped` or `missing`. A failed read is skipped and
 # retried at the next interval.
+#
+# A session is `done` only once its report, `.ticket-report.md` in its working
+# directory, exists: the ticket session writes it last. Claude Code also shows
+# a session as `done` while it waits for a background command, such as a
+# pipeline; without the report, that prints `<id> <name> idle` and the watch
+# goes on.
 set -uo pipefail
 
 if [ "$#" -eq 0 ]; then
@@ -31,7 +37,7 @@ is_terminal() {
 while :; do
   if listing=$(claude agents --json --all 2>/dev/null |
     jq -r '.[] | select(.kind == "background")
-      | "\(.id) \(.state // "unknown") \(.name // "-")"'); then
+      | "\(.id) \(.state // "unknown") \(.name // "-") \(.cwd // "")"'); then
     for id in "$@"; do
       is_terminal "${state[$id]}" && continue
       line=$(grep -m 1 "^$id " <<<"$listing")
@@ -44,11 +50,14 @@ while :; do
         continue
       fi
       misses[$id]=0
-      read -r _ new name <<<"$line"
+      read -r _ new name cwd <<<"$line"
+      if [ "$new" = "done" ] && [ ! -f "$cwd/.ticket-report.md" ]; then
+        new=idle
+      fi
       if [ "$new" != "${state[$id]}" ]; then
         state[$id]=$new
         case $new in
-          blocked | done | failed | stopped) echo "$id $name $new" ;;
+          blocked | done | failed | stopped | idle) echo "$id $name $new" ;;
         esac
       fi
     done

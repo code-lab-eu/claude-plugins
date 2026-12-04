@@ -1,7 +1,7 @@
 {
   "name": "plan-execution",
-  "version": "1.5.0",
-  "description": "Executes the phases of a plan unattended, with a worker, fresh reviewers and a commit per phase, and lists the decisions taken.",
+  "version": "1.6.0",
+  "description": "Executes the phases of a plan unattended, with a worker, fresh reviewers and a commit per phase, and lists the decisions taken; reviews any unattended change with fresh reviewers until one approves.",
   "author": {
     "name": "Code Lab"
   }
