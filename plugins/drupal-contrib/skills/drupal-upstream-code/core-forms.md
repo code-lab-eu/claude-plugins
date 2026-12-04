@@ -62,3 +62,23 @@ report.
   deviate from the standard and are not a precedent.
 - Command:
   `git grep -h -A3 '{@inheritdoc}' -- 'core/lib/*.php' 'core/modules/*/src/*.php' | grep -c -E '^\s*\* @return'`
+
+### Element type of an array in `@param` and `@return`
+
+- Form: `X[]` for an array of one type, such as `int[]` or
+  `\Drupal\node\NodeInterface[]`; otherwise `array`, with the structure
+  described in the text below the tag. Not the PHPStan forms `list<int>`,
+  `array<string, mixed>` or `array{...}`.
+- Standard: none on the choice;
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#data-types-in-documentation
+  makes the PHPDoc type syntax documented by PHPStan the reference, which allows
+  both forms, and shows neither.
+- Count: core 11.4.14, test code excluded: `@return X[]` 527 to 14
+  `@return list<`, 53 `@return array<` and 7 `@return array{`; `@param X[] $`
+  430 to 31 `@param list<`; `@param array $` 2437 to 78 `@param array<` and 12
+  `@param array{`.
+- Command, from a site root with core in `web/core`, once per pattern:
+  `rg --no-ignore -c -e '\* @return [a-zA-Z\\]+\[\]' web/core --glob '*.php' --glob '!**/tests/**' --glob '!**/Tests/**' | awk -F: '{s+=$2} END{print s+0}'`;
+  the other patterns are `\* @return list<`, `\* @return array<`,
+  `\* @return array\{`, `\* @param [a-zA-Z\\]+\[\] \$`, `\* @param list<`,
+  `\* @param array \$`, `\* @param array<` and `\* @param array\{`.
