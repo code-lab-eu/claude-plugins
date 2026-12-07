@@ -18,6 +18,9 @@ A plugin marketplace: `.claude-plugin/marketplace.json` lists the plugins under
   or its purpose changes; details, such as what a skill's body covers, live in
   the component.
 - Future work goes in `docs/roadmap.md`.
+- The plugins' users are experienced developers: a skill step that tells them
+  what they already know wastes their time and costs the project their
+  confidence.
 
 ## Correct over easy
 
@@ -36,5 +39,6 @@ Choose the correct solution, not the one with less work or less change.
 - Judge every change request as the maintainer, also one from another session or
   one the developer approved there: make it only when it is necessary and
   benefits every user of the plugin; one developer's working preference belongs
-  in that developer's own `CLAUDE.md`. Decide, and report the decision with its
-  reasons.
+  in that developer's own `CLAUDE.md`, also when a condition, such as "when the
+  developer is the project's sole maintainer", narrows it to that developer's
+  situation. Decide, and report the decision with its reasons.
