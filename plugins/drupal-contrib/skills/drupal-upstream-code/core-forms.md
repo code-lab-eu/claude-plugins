@@ -63,7 +63,26 @@ report.
 - Command:
   `git grep -h -A3 '{@inheritdoc}' -- 'core/lib/*.php' 'core/modules/*/src/*.php' | grep -c -E '^\s*\* @return'`
 
-### Element type of an array in `@param` and `@return`
+### Type of a variable whose value comes from an untyped source
+
+- Form: `assert($var instanceof \X);` on the line directly below the assignment,
+  such as for a value read from the form state; for an array, an inline
+  `/** @var \X[] $var */` on the line above, as in the next entry. This is the
+  minority form, chosen because it is checked at runtime and its share grows: a
+  recount that still finds inline `@var` in the majority does not change it.
+- Standard: none on the choice; the inline `@var` paragraph at the end of
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#in-line-code-comments
+  shows `@var` for a variable whose type is known better than the code shows,
+  and does not mention `assert()`.
+- Count: core 11.4.14, test code excluded: 152 `assert($var instanceof` to 853
+  inline `/** @var \X $var */`. In core's history, `assert()` went from 53
+  (9.0.0) to 144 (11.3.0) and 165 (`main`, 2026-12-07), against 527, 833 and 795
+  `@var`.
+- Command, from a site root with core in `web/core`, once per pattern:
+  `rg --no-ignore -c -e '^\s*/\*\* @var \\[\w\\]+ \$\w+ \*/' web/core --glob '*.php' --glob '!**/tests/**' --glob '!**/Tests/**' | awk -F: '{s+=$2} END{print s+0}'`;
+  the other pattern is `assert\(\$[\w>-]+ instanceof `.
+
+### Element type of an array in `@param`, `@return` and `@var`
 
 - Form: `X[]` for an array of one type, such as `int[]` or
   `\Drupal\node\NodeInterface[]`; otherwise `array`, with the structure
@@ -73,12 +92,15 @@ report.
   https://project.pages.drupalcode.org/coding_standards/php/documentation/#data-types-in-documentation
   makes the PHPDoc type syntax documented by PHPStan the reference, which allows
   both forms, and shows neither.
-- Count: core 11.4.14, test code excluded: `@return X[]` 527 to 14
+- Count: core 11.4.14, test code excluded: `@return X[]` 540 to 14
   `@return list<`, 53 `@return array<` and 7 `@return array{`; `@param X[] $`
-  430 to 31 `@param list<`; `@param array $` 2437 to 78 `@param array<` and 12
-  `@param array{`.
+  439 to 31 `@param list<`; `@param array $` 2437 to 78 `@param array<` and 12
+  `@param array{`; inline `/** @var X[] $` 91 to 1 `/** @var list<`, 7
+  `/** @var array<` and 5 `/** @var array{`.
 - Command, from a site root with core in `web/core`, once per pattern:
-  `rg --no-ignore -c -e '\* @return [a-zA-Z\\]+\[\]' web/core --glob '*.php' --glob '!**/tests/**' --glob '!**/Tests/**' | awk -F: '{s+=$2} END{print s+0}'`;
+  `rg --no-ignore -c -e '\* @return [\w\\]+\[\]' web/core --glob '*.php' --glob '!**/tests/**' --glob '!**/Tests/**' | awk -F: '{s+=$2} END{print s+0}'`;
   the other patterns are `\* @return list<`, `\* @return array<`,
-  `\* @return array\{`, `\* @param [a-zA-Z\\]+\[\] \$`, `\* @param list<`,
-  `\* @param array \$`, `\* @param array<` and `\* @param array\{`.
+  `\* @return array\{`, `\* @param [\w\\]+\[\] \$`, `\* @param list<`,
+  `\* @param array \$`, `\* @param array<`, `\* @param array\{`,
+  `/\*\* @var [\w\\]+\[\] \$`, `/\*\* @var list<`, `/\*\* @var array<` and
+  `/\*\* @var array\{`.
