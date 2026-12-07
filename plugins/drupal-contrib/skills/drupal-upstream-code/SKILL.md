@@ -60,9 +60,10 @@ request.
 - An explanation of a code block sits on the lines directly before that block;
   the method docblock describes the method as a whole.
 - A comment on a code block opens with what the block does, in the imperative,
-  and the reason follows, such as "Check that the URL is well formed, starting
-  with 'scheme://', where 'scheme' is a database driver name." in
-  `core/lib/Drupal/Core/Database/Database.php`.
+  and the reason follows, such as "Reset the module list in case a stale cache
+  item has been set by another process during deployment." in
+  `core/lib/Drupal/Core/Config/ConfigImporter.php`; it does not list the
+  conditions, the side effects or what the code below shows.
 - A comment describes the code as it is; what the change replaced belongs in the
   issue, not in the code.
 - A class or method reference is an `@see` line with the fully qualified name,
