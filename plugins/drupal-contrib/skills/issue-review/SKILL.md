@@ -18,7 +18,10 @@ on the local site.
   pushed.
 - The local site runs the project's tests: from
   `drupal-contrib:ddev-drupal-core` for Drupal core, from
-  `drupal-contrib:ddev-drupal-contrib` for any other project.
+  `drupal-contrib:ddev-drupal-contrib` for any other project. In a
+  ddev-drupal-contrib site, run `ddev symlink-project` when the checkout root
+  gains a file or directory, by an edit or a switch to another branch: the
+  add-on links each top-level item on its own, and only `ddev start` relinks.
 
 ## Steps
 

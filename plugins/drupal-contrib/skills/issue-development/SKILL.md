@@ -121,9 +121,12 @@ Comments are posted under the developer's account; see [Comments](#comments).
 4. Make the change with `drupal-contrib:drupal-upstream-code`: load it before
    writing any code, comment or test. Checks run on the local site from
    `drupal-contrib:ddev-drupal-core` for Drupal core, or from
-   `drupal-contrib:ddev-drupal-contrib` for any other project. The step is done
-   when the skill's precedent report covers every construct in the diff, code
-   and comments alike.
+   `drupal-contrib:ddev-drupal-contrib` for any other project. In a
+   ddev-drupal-contrib site, run `ddev symlink-project` when the checkout root
+   gains a file or directory, by an edit or a switch to another branch: the
+   add-on links each top-level item on its own, and only `ddev start` relinks.
+   The step is done when the skill's precedent report covers every construct in
+   the diff, code and comments alike.
 5. Commit with a plain message that says what the commit does, such as
    `Address PHPStan warnings`, with no prefix and no issue number.
 6. Bring in commits pushed to the fork in the meantime, check that only your
