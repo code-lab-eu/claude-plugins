@@ -15,7 +15,10 @@
 # previous one. The script waits until the commit of the merge request is the
 # pushed one and its head pipeline is not the previous pipeline, then until that
 # pipeline ends. It exits 0 when the pipeline succeeds, 1 when it ends in
-# another status, and 2 when it does not end within an hour.
+# another status, 2 when it does not end within an hour, and 3 when the merge
+# request is merged or closed before then; a merged merge request keeps its
+# last commit, so a commit pushed after the merge never becomes its commit. On
+# 3 it prints the iid, the state, the commit and the URL of the merge request.
 set -euo pipefail
 
 project=${1:?project path}
@@ -34,10 +37,11 @@ while ((SECONDS < deadline)); do
 import json, sys
 mr = json.load(sys.stdin)
 pipeline = mr.get("head_pipeline") or {}
-print(mr["sha"], pipeline.get("id", "-"), pipeline.get("status", "-"),
-      pipeline.get("web_url", "-"))
+print(mr["state"], mr["web_url"], mr["sha"], pipeline.get("id", "-"),
+      pipeline.get("status", "-"), pipeline.get("web_url", "-"))
 '); then
-    read -r sha id status url <<<"$line"
+    read -r state mr_url sha id status url <<<"$line"
+    line="$id $status $sha $url"
     if [[ $sha == "$commit" && $id != - && $id != "$previous" ]]; then
       case $status in
         created | waiting_for_resource | preparing | pending | running | scheduled) ;;
@@ -47,6 +51,10 @@ print(mr["sha"], pipeline.get("id", "-"), pipeline.get("status", "-"),
           exit $?
           ;;
       esac
+    fi
+    if [[ $state == merged || $state == closed ]]; then
+      echo "$iid $state $sha $mr_url"
+      exit 3
     fi
   fi
   sleep 30
