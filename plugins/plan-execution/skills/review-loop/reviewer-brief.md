@@ -35,7 +35,9 @@ reasoning.
   not enough. A count that differs from the change's but gives the same majority
   is not a finding; a count whose scope includes lines that do something else,
   deprecated lines or test code is.
-- Check that the tests cover every behaviour of the change.
+- Check that the tests cover every behaviour of the change. A finding that adds
+  code or a test names its premise: the task requires the case, or the code or a
+  probe shows that it occurs.
 - Run the verification commands yourself.
 - When every background command you started has finished or is stopped, return
   `APPROVED`, or a numbered list of findings, each with file, line, the rule or

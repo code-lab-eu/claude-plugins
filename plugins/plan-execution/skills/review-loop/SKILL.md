@@ -29,8 +29,11 @@ lines: the brief to read, the round number, and its own scratchpad directory,
 On findings:
 
 1. Check each finding against the code and its cited rule or precedent. Apply
-   it, or decline it with the reason. A worker sub-agent that does the fixes
-   gets the findings verbatim with the notes below.
+   it, or decline it with the reason. Decline a finding that adds code or a test
+   for a case that the task does not require and that neither the code nor a
+   probe shows to occur. Applying every such finding grew one change from
+   +202/−11 to +546/−22 lines over 11 rounds. A worker sub-agent that does the
+   fixes gets the findings verbatim with the notes below.
 2. When a class of defect recurs, fix the whole class across the change at once,
    such as a map of every documented claim to the test that covers it, instead
    of the instances reported. Fixing one instance per round kept one change in
@@ -47,4 +50,5 @@ On findings:
 ## 3. Report
 
 Per round: the findings, and for each whether it was applied or declined, with
-the reason. The final round's `APPROVED`.
+the reason; then the added and removed lines of the diff against its base after
+the round's fixes. The final round's `APPROVED`.
