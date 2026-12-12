@@ -45,7 +45,8 @@ On findings:
    reason. A reviewer raises a settled point again only with a new fact; when
    one does, weigh the fact, not the repetition. Without "Settled", one change
    took 19 rounds, with a declined finding raised three times.
-5. Run the verification commands, then start the next round.
+5. Run the verification commands and record the added and removed lines of the
+   diff against its base, then start the next round.
 
 ## 3. Report
 
