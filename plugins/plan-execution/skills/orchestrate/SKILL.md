@@ -84,11 +84,11 @@ brings back its whole context, and a resumed agent's commit was blocked twice.
 1. A worker implements the phase per `worker-common.md` and hands over.
 2. Review the phase per `plan-execution:review-loop`, with `reviewer-common.md`
    as its brief. A new worker per findings round does the fixes and hands over.
-3. On `APPROVED`, a commit agent (sonnet, low effort) commits the phase's files
-   by path, in the run's message form, with `git add` for its new files and
-   plain `git commit -m '<summary>' -m '<body>' -- <files>`, which leaves the
-   rest of the index as it is; `git show --stat HEAD` confirms that the commit
-   holds exactly the phase's files.
+3. When the review loop ends, a commit agent (sonnet, low effort) commits the
+   phase's files by path, in the run's message form, with `git add` for its new
+   files and plain `git commit -m '<summary>' -m '<body>' -- <files>`, which
+   leaves the rest of the index as it is; `git show --stat HEAD` confirms that
+   the commit holds exactly the phase's files.
 4. In merge request review, push the phase when it is due and no pipeline runs,
    and wait for its pipeline in the background; a red pipeline starts a pipeline
    round.

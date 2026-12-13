@@ -41,9 +41,12 @@ reasoning.
 - Run the verification commands yourself.
 - When every background command you started has finished or is stopped, return
   `APPROVED`, or a numbered list of findings, each with file, line, the rule or
-  precedent with its count, and the required change. Report every finding in one
-  pass. Only findings backed by a rule, a precedent, the task, or a fact shown
-  by the code or a probe; no preferences, also not on wording.
+  precedent with its count, the required change, and its mark: `nit` when the
+  required change alters no behaviour, no test and no statement of fact in code
+  or text, such as a quoting style, a word choice or formatting; otherwise
+  `blocking`. Report every finding in one pass. Only findings backed by a rule,
+  a precedent, the task, or a fact shown by the code or a probe; no preferences,
+  also not on wording.
 - The points under "Settled" are not findings, unless you have a new fact.
 
 ## Settled

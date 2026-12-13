@@ -7,7 +7,9 @@ description: Reviews a change with a fresh reviewer sub-agent per round until on
 
 The session that runs the loop is the caller. Each round, a fresh reviewer
 sub-agent reviews the whole change; the caller, or a worker sub-agent it starts,
-handles the findings. The loop ends when a reviewer returns `APPROVED`.
+handles the findings. The loop ends when a reviewer approves the change: it
+returns `APPROVED`, or findings that are all nits, and the verification commands
+pass after the caller handles them.
 
 ## 1. Write the reviewer brief
 
@@ -24,16 +26,18 @@ the reviewer judges the change, not the argument for it.
 Start a fresh reviewer sub-agent for each round; never resume a finished one
 with SendMessage, as it brings back its whole context. Its prompt is a few
 lines: the brief to read, the round number, and its own scratchpad directory,
-`<scratchpad>/review/round-<n>/`. It returns `APPROVED` or numbered findings.
+`<scratchpad>/review/round-<n>/`. It returns `APPROVED` or numbered findings,
+each marked `blocking` or `nit`.
 
 On findings:
 
-1. Check each finding against the code and its cited rule or precedent. Apply
-   it, or decline it with the reason. Decline a finding that adds code or a test
-   for a case that the task does not require and that neither the code nor a
-   probe shows to occur. Applying every such finding grew one change from
-   +202/−11 to +546/−22 lines over 11 rounds. A worker sub-agent that does the
-   fixes gets the findings verbatim with the notes below.
+1. Check each finding against the code and its cited rule or precedent, and its
+   mark against the brief's definition of a nit. Apply it, or decline it with
+   the reason. Decline a finding that adds code or a test for a case that the
+   task does not require and that neither the code nor a probe shows to occur.
+   Applying every such finding grew one change from +202/−11 to +546/−22 lines
+   over 11 rounds. A worker sub-agent that does the fixes gets the findings
+   verbatim with the notes below.
 2. When a class of defect recurs, fix the whole class across the change at once,
    such as a map of every documented claim to the test that covers it, instead
    of the instances reported. Fixing one instance per round kept one change in
@@ -46,10 +50,15 @@ On findings:
    one does, weigh the fact, not the repetition. Without "Settled", one change
    took 19 rounds, with a declined finding raised three times.
 5. Run the verification commands and record the added and removed lines of the
-   diff against its base, then start the next round.
+   diff against its base. When every finding of the round is a nit and the
+   commands pass, the reviewer has approved the change and the loop ends;
+   otherwise start the next round. Rounds started after a nits-only round each
+   found 1–2 more wording or style findings and kept one change in review for
+   two more rounds of 10–12 minutes.
 
 ## 3. Report
 
-Per round: the findings, and for each whether it was applied or declined, with
-the reason; then the added and removed lines of the diff against its base after
-the round's fixes. The final round's `APPROVED`.
+Per round: the findings, and for each its mark and whether it was applied or
+declined, with the reason; then the added and removed lines of the diff against
+its base after the round's fixes. The final round's `APPROVED`, or its nits and
+the result of the verification commands.
