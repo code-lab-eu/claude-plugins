@@ -27,7 +27,7 @@
     },
     {
       "name": "ticket-worktrees",
-      "description": "Runs one background Claude Code session per ticket, each in its own git worktree.",
+      "description": "Runs one background Claude Code session per ticket, each in its own git worktree, and removes merged worktrees.",
       "source": "./plugins/ticket-worktrees"
     },
     {

@@ -3,7 +3,7 @@ name: orchestrate
 description: Starts one background Claude Code session per ticket, each in its own git worktree, watches them until they finish, and removes merged worktrees. Review fixes come from open PRs labelled gilfoyle:changes-requested; greenfield tickets are named in the arguments.
 disable-model-invocation: true
 argument-hint: "[--plugin-dir <dir>]... [new [--publish] <ticket>... [-- <instructions>]]"
-allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/prune-worktrees.sh) Bash(${CLAUDE_SKILL_DIR}/scripts/create-worktree.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/launch-session.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/poll-sessions.sh *) Bash(gh pr list *) Bash(gh pr view *) Bash(claude logs *)
+allowed-tools: Bash(${CLAUDE_SKILL_DIR}/scripts/create-worktree.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/launch-session.sh *) Bash(${CLAUDE_SKILL_DIR}/scripts/poll-sessions.sh *) Bash(gh pr list *) Bash(gh pr view *) Bash(claude logs *)
 ---
 
 # Orchestrate ticket sessions
@@ -18,9 +18,7 @@ Arguments: `$ARGUMENTS`
 
 ## 1. Remove merged worktrees
 
-Run `${CLAUDE_SKILL_DIR}/scripts/prune-worktrees.sh`. Report the `removed` lines
-in one sentence; mention a `kept` line only when its reason is not "not merged
-into <default branch>", "detached HEAD" or "uncommitted changes".
+Invoke the `ticket-worktrees:prune-worktrees` skill.
 
 ## 2. Collect the tickets
 

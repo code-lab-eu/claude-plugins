@@ -160,8 +160,8 @@ request for the developer's review.
 | `scripts/create-worktree.sh` | Prepares a ticket's worktree. |
 | `scripts/launch-session.sh` | Starts a ticket session. |
 | `scripts/poll-sessions.sh` | Watches the ticket sessions. |
-| `scripts/prune-worktrees.sh` | Removes the worktrees of merged tickets. |
 | `prompts/` | The ticket session prompts. |
+| `ticket-worktrees:prune-worktrees` skill | Removes the merged linked worktrees of a repository, with their DDEV projects. |
 
 A repository may provide an executable
 `scripts/worktree-setup.sh <main-checkout>` that prepares the worktree in its

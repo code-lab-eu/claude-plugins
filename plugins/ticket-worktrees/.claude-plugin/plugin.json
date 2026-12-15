@@ -1,7 +1,7 @@
 {
   "name": "ticket-worktrees",
-  "version": "1.1.0",
-  "description": "Runs one background Claude Code session per ticket, each in its own git worktree: review fixes for PRs with requested changes, and greenfield tickets the developer names.",
+  "version": "1.2.0",
+  "description": "Runs one background Claude Code session per ticket, each in its own git worktree: review fixes for PRs with requested changes, and greenfield tickets the developer names. Removes the merged worktrees of a repository with their DDEV projects.",
   "author": {
     "name": "Code Lab"
   },
