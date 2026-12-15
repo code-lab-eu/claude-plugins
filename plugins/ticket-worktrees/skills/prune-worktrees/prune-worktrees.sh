@@ -91,6 +91,13 @@ for i in "${!paths[@]}"; do
     continue
   fi
 
+  # Deleting an entry needs write permission on its directory, and Drupal makes
+  # `sites/default` read-only. `git worktree remove` deletes the worktree's
+  # administrative files even when it fails to delete the directory, so a
+  # failure there would leave the directory and the branch behind, unknown to
+  # git. `\;` runs chmod before find descends into the directory.
+  find "$path" -type d ! -perm -u+rwx -exec chmod u+rwx {} \; ||
+    die "cannot make the directories in $path writable"
   # A finished background session whose process still runs holds the
   # worktree lock.
   while read -r id; do
