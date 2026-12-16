@@ -1,0 +1,9 @@
+{
+  "name": "manual-steps",
+  "version": "1.0.0",
+  "description": "Writes the steps that the developer runs by hand as one list in execution order.",
+  "author": {
+    "name": "Code Lab"
+  },
+  "license": "MIT"
+}

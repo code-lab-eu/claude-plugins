@@ -11,6 +11,7 @@ claude plugin marketplace add https://github.com/code-lab-eu/claude-plugins.git
 claude plugin install drupal-contrib@code-lab
 claude plugin install drupal-security@code-lab
 claude plugin install grilling@code-lab
+claude plugin install manual-steps@code-lab
 claude plugin install plan-execution@code-lab
 claude plugin install self-improvement-loop@code-lab
 claude plugin install ticket-worktrees@code-lab
@@ -202,3 +203,13 @@ report. The plan and the skills it names carry the rules of the stack.
 
 With the self-improvement-loop plugin installed, the decisions are recorded in
 its session note.
+
+### manual-steps
+
+Writes the steps that the developer runs by hand, such as commands that need
+access the agent lacks or pages of a cloud console, as one list in execution
+order.
+
+| Component | Purpose |
+|---|---|
+| `manual-steps:handing-over-manual-steps` skill | Writes the steps that the developer runs by hand. |
