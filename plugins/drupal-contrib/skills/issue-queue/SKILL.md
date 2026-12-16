@@ -45,18 +45,32 @@ reviews every draft before it is filed.
    Report each match with its number, title, state and version label. A closed
    match may have fixed the problem on another branch: a change that ports it is
    a backport of that issue. The step is done when every term is searched.
-2. Draft the issue in Drupal's issue summary template, with a `###` heading for
-   each section that carries content: Problem/Motivation and Proposed resolution
-   always; Steps to reproduce, Remaining tasks, User interface changes, API
-   changes and Data model changes only when the issue has something to say under
-   them. Size the summary to the change: for a lint or CI fix, a few sentences
-   under each heading.
+2. Draft the issue in Drupal's issue summary template, in the format, with the
+   disclosure and the code references that
+   [Comments](../issue-development/SKILL.md#comments) in issue-development
+   prescribes for where the queue lives. Give each section that carries content
+   its heading: Problem/Motivation and Proposed resolution always; Steps to
+   reproduce, Remaining tasks, User interface changes, API changes and Data
+   model changes only when the issue has something to say under them. Size the
+   summary to the change: for a lint or CI fix, a few sentences under each
+   heading.
+   - On a work item, each heading is a `###` heading.
+   - On drupal.org, each heading is the HTML element drupal.org's template
+     pre-fills; Steps to reproduce is an `<h4>` under Problem/Motivation:
+
+     ```html
+     <h3 id="summary-problem-motivation">Problem/Motivation</h3>
+     <h4 id="summary-steps-reproduce">Steps to reproduce</h4>
+     <h3 id="summary-proposed-resolution">Proposed resolution</h3>
+     <h3 id="summary-remaining-tasks">Remaining tasks</h3>
+     <h3 id="summary-ui-changes">User interface changes</h3>
+     <h3 id="summary-api-changes">API changes</h3>
+     <h3 id="summary-data-model-changes">Data model changes</h3>
+     ```
+
    - A backport names its original issue and commit in the title or the first
      sentence.
-   - Cite code as `path:line`, and state each fact with how it was checked.
-   - End with the AI disclosure that
-     [Comments](../issue-development/SKILL.md#comments) in issue-development
-     prescribes; drupalbot cites the AI policy on every new issue.
+   - State each fact with how it was checked.
 3. Choose the labels from those a recent open issue of the project carries, such
    as `category::task,code,priority::normal,state::accepted,v3.x-dev`: a
    `category::`, a component, a `priority::`, `state::accepted` for a new issue,

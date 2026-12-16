@@ -23,10 +23,12 @@ Ask the maintainer before filing, and show the report as a draft first.
    vulnerability that only an unreleased fix brings in is a finding for that
    fix, not a report.
 3. Draft the report in Drupal's issue summary template: Problem/Motivation with
-   the cause by `path:line`, Steps to reproduce from a fresh install with the
-   permissions the attacker needs, the affected releases, and Proposed
-   resolution. The title is `<machine_name>: <title>`; the automation finds the
-   project by that prefix. End with the AI disclosure placeholder.
+   the cause, Steps to reproduce from a fresh install with the permissions the
+   attacker needs, the affected releases, and Proposed resolution. Name the
+   place of the cause by its file and function or method, never by a line
+   number, which goes stale with the next commit. The title is
+   `<machine_name>: <title>`; the automation finds the project by that prefix.
+   End with the AI disclosure placeholder.
 4. Once the maintainer approves the draft, file it in the security team's intake
    project through the GitLab API, with the title and the draft's body in a JSON
    file:

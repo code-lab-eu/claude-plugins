@@ -98,7 +98,8 @@ comment claims only what this run observed:
 
 - Per merge request, whether it closes the report, with the steps followed and
   the result.
-- Each problem with `path:line`, the steps or the test that shows it, and the
+- Each problem with its file and function or method, never a line number, which
+  goes stale with the next commit; the steps or the test that shows it; and the
   result. A bypass gets steps the author can follow on a site.
 - Each pipeline failure with its cause.
 - The requested changes as a numbered list. An effect given for a change, such

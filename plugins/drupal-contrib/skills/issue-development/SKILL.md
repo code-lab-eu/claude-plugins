@@ -266,9 +266,11 @@ A review is one post: its inline threads on the merge request carry no
 disclosure of their own, as reviewers on GitLab do not repeat it per thread; the
 review's issue comment carries it.
 
-Never cite a line number in a comment's text: GitLab's diff views number the
-lines of a merge request differently. Anchor a comment on its line as an inline
-thread instead, and name a place in a file by its function or method.
+Never cite a line number in the text of a comment or an issue summary: GitLab's
+diff views number the lines of a merge request differently, and a line number
+goes stale with the next commit to the branch. Name a place in a file by its
+function or method, and anchor a comment on a line of the merge request as an
+inline thread.
 
 Post it only after the developer has replaced any placeholder with their own
 words and asks for it. Before posting, read the comments posted since the draft
