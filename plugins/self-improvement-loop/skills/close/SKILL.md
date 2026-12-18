@@ -13,21 +13,26 @@ description: Close the self-improvement loop by promoting findings from the sess
    into and the files that file refers to, and drop the finding when they
    already state it. A note entry can be outdated: work later in the session may
    have documented or fixed what it describes.
-4. **Vet each remaining finding with the developer before anything is applied**,
-   one finding per message. The question quotes the correction or observation as
-   it was made and offers the plausible ways to encode it, each a different
-   reading of what was meant, and each in a home whose readers the finding's
-   evidence covers: a finding seen in one project goes into that project, not
-   into a shared or global home, and one developer's working preference does not
-   become a rule for every contributor to a shared repo. An option that edits an
+4. **List the remaining findings** in the note's "Actionable findings" section,
+   in the order their answers depend on each other. This list is the frontier of
+   step 5.
+5. **Vet each finding with the developer**, one finding per message, and change
+   no file: record each answer in the list, and add, drop or reorder the
+   findings it affects. The question quotes the correction or observation as it
+   was made and offers the plausible ways to encode it, each a different reading
+   of what was meant, and each in a home whose readers the finding's evidence
+   covers: a finding seen in one project goes into that project, not into a
+   shared or global home, and one developer's working preference does not become
+   a rule for every contributor to a shared repo. An option that edits an
    existing skill quotes that skill's `description` and names the task during
    which the finding arose. Where only one reading exists, it offers that one.
    When a decision format is loaded, such as the grilling plugin's
    `decisions.md`, the question uses it: the quoted observation opens the
    context and the encodings are the options. The developer picks one or
    provides guidance.
-5. **Apply the encodings the developer chose.** The developer reviews the
-   resulting diff and stages what they approve, **before committing**.
+6. **Once every finding in the list is settled, apply the encodings the
+   developer chose.** The developer reviews the resulting diff and stages what
+   they approve, **before committing**.
 
 Every added instruction costs context on each use and makes the others less
 likely to be followed. A finding earns a place only when it is likely to recur
@@ -36,7 +41,7 @@ replacing a sentence in it over adding a new one. Findings that are not
 actionable (one-offs, already-covered ground) produce no change.
 
 Because the note is ephemeral, anything that must survive the next purge has to
-be promoted out of the note in step 5 — don't rely on the note itself to
+be promoted out of the note in step 6 — don't rely on the note itself to
 preserve it.
 
 ## Where promoted knowledge lives
