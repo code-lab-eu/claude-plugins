@@ -49,19 +49,34 @@ report.
 
 ### Narrowed return type on an override
 
-- Form: a full docblock without `{@inheritdoc}`, with the summary, `@param` and
-  `@return` written out.
-- Standard:
-  https://project.pages.drupalcode.org/coding_standards/php/documentation/#inheritdoc-documentation-inheritance
-  allows `{@inheritdoc}` only when the documentation is exactly the same as the
-  parent's, and as the only line in the docblock.
-- Count: not needed; the standard settles it. Core 12.0-dev (`main`, 2026-12-04)
-  has 30 docblocks in `core/lib` and `core/modules/*/src` with `@return` after
-  `{@inheritdoc}`, such as
-  `core/lib/Drupal/Core/TypedData/Plugin/DataType/Language.php:35-40`; they
-  deviate from the standard and are not a precedent.
+- Form: `{@inheritdoc}`, a blank line, and `@return` with the narrowed type and
+  its description, as in
+  `core/lib/Drupal/Core/TypedData/Plugin/DataType/Language.php:35-40`.
+- Standard: not applied; see the next entry.
+- Count: core 12.0-dev (`main`, 2026-12-04) has 30 docblocks in `core/lib` and
+  `core/modules/*/src` with `@return` after `{@inheritdoc}`.
 - Command:
   `git grep -h -A3 '{@inheritdoc}' -- 'core/lib/*.php' 'core/modules/*/src/*.php' | grep -c -E '^\s*\* @return'`
+
+### Text after `{@inheritdoc}`
+
+- Form: when the parent's documentation applies, `{@inheritdoc}`, a blank line,
+  and the text or tags the override adds, as in
+  `core/lib/Drupal/Component/Serialization/Json.php:11-15` and
+  `core/lib/Drupal/Core/Asset/AssetDumper.php:26-32`. A review does not flag
+  this form. This is the minority form, chosen because a full docblock copies
+  the parent's documentation, and the copy goes stale when the parent changes.
+- Standard: not applied.
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#inheritdoc-documentation-inheritance
+  says of `{@inheritdoc}`: "This must be the only line in the docblock." Core
+  reviewers and Coder do not enforce it, and
+  https://www.drupal.org/node/1994890, which would allow the text, is open
+  (2026-12-18).
+- Count: core 12.0-dev (`main`, 2026-12-04), `core/lib` and
+  `core/modules/*/src`: 17240 docblocks with `{@inheritdoc}` alone, 232 with
+  more text.
+- Command, from a core checkout:
+  `git ls-files -z 'core/lib/*.php' 'core/modules/*/src/*.php' | xargs -0 perl -0777 -ne 'while (m{/\*\*(?:(?!\*/).)*?\{\@inheritdoc\}(?:(?!\*/).)*\*/}gs) { $& =~ m{\A/\*\*\s*\*\s*\{\@inheritdoc\}\s*\*/\z} ? $a++ : $e++ } END { print "$a $e\n" }' | awk '{a+=$1; e+=$2} END {print a, e}'`
 
 ### Type of a variable whose value comes from an untyped source
 
