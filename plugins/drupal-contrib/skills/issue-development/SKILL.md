@@ -162,8 +162,57 @@ Comments are posted under the developer's account; see [Comments](#comments).
    Then name the other branches noted in step 1 to the developer, and offer to
    start each with [Backport to another branch](#backport-to-another-branch).
 9. When the branch has a merge request, wait for its pipeline with
-   `drupal-contrib:wait-pipeline`. The step is done when the pipeline succeeds.
-   When it fails, fix the failing job in a new commit.
+   `drupal-contrib:wait-pipeline`. When it fails, fix the failing job in a new
+   commit.
+
+   When the merge request adds or changes a `*Test.php` file, the pipeline has a
+   manual `test-only changes` job. It reverts every file that is not a test to
+   the target branch and runs the changed tests: public evidence of what the
+   tests do against the unchanged code. It may fail without failing the
+   pipeline. The Drupal Association asks to run it only when strictly needed. It
+   is needed for a bug fix, to show that the tests detect the bug, and for a
+   refactoring that adds tests for the code it refactors, to show that they pass
+   before and after it. For such a merge request, run it once the pipeline
+   succeeds when the push changed a file the job keeps:
+
+   ```sh
+   git diff --name-only <project>-<number>/<branch>@{1} HEAD \
+     | grep -E 'tests/|composer\.json|\.info\.yml|phpunit\.xml|\.gitlab-ci\.yml'
+   ```
+
+   or when none of the merge request's pipelines has a run of it yet. The list
+   holds pipelines of the fork as well, so each is read in its own project:
+
+   ```sh
+   for p in $(GITLAB_HOST=git.drupalcode.org glab api projects/project%2F<project>/merge_requests/<iid>/pipelines \
+     | jq -r '.[] | "\(.project_id)/pipelines/\(.id)"'); do
+     GITLAB_HOST=git.drupalcode.org glab api "projects/$p/jobs?scope[]=success&scope[]=failed" \
+       | jq -r '.[] | select(.name == "test-only changes") | .web_url'
+   done
+   ```
+
+   Play the job, wait for it in the background, and read its result, with `<id>`
+   the pipeline id the script printed:
+
+   ```sh
+   GITLAB_HOST=git.drupalcode.org glab api 'projects/project%2F<project>/pipelines/<id>/jobs?scope[]=manual' \
+     | jq '.[] | select(.name == "test-only changes") | .id'
+   GITLAB_HOST=git.drupalcode.org glab ci trigger <job id> -R project/<project>
+   GITLAB_HOST=git.drupalcode.org glab ci trace <job id> -R project/<project> > /dev/null
+   GITLAB_HOST=git.drupalcode.org glab api projects/project%2F<project>/jobs/<job id> \
+     | jq -r '.status, .web_url'
+   ```
+
+   `glab ci trace` exits with 0 whatever the job's result. Report the job's URL
+   and status: the tests of a bug fix fail on the unchanged code, those of a
+   refactoring pass. When the job passes on a bug fix, the tests do not
+   reproduce the bug: change them in a new commit until they fail on the
+   unchanged code. The exception is a fix in a file the job keeps, under
+   `tests/` or in `composer.json`, an `.info.yml` file, `phpunit.xml` or
+   `.gitlab-ci.yml`; name it in the report.
+
+   The step is done when the pipeline succeeds and the result of its
+   `test-only changes` job, when the job is needed, is reported.
 
 ## Reroll
 
