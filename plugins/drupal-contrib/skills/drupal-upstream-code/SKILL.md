@@ -20,12 +20,17 @@ recounting it, unless the core version in use is higher than the entry's: then
 recount it with the entry's command and scope. For a problem not listed, check
 the written standards first. Only when they are silent, find how core
 (`web/core` in a ddev-drupal-contrib site) solves the same problem, count the
-forms it uses, and copy the one in the majority. Core 11.4 declares 9565 methods
-`protected` and 485 `private`: `private` exists in core, but it is the minority
-and not core's form, so methods and properties are `protected`. Start from the
-problem, not from a construct already chosen: a form found once, or only in
-`@internal` or test code, is not core practice. When core has no precedent, ask
-the developer.
+forms it uses, and copy the one in the majority. Core follows the current
+standards, not its legacy code: a change to the standards applies to new code,
+and core adapts its existing code gradually, if at all. When the standards on
+the problem changed, such as a rule that made a docblock optional, count only
+the code added since the change, such as the files added after the date of its
+work item in https://git.drupalcode.org/project/coding_standards, and cite the
+change. Core 11.4 declares 9565 methods `protected` and 485 `private`: `private`
+exists in core, but it is the minority and not core's form, so methods and
+properties are `protected`. Start from the problem, not from a construct already
+chosen: a form found once, or only in `@internal` or test code, is not core
+practice. When core has no precedent, ask the developer.
 
 Code for a contrib project serves any site: a rule, default or integration taken
 from the site that commissioned it becomes an option, off by default, or stays

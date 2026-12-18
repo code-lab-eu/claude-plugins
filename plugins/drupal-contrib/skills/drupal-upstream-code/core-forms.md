@@ -135,3 +135,50 @@ report.
   "Ensures" 139, "Checks" 85, "Ensure" 70, "Verifies" 61.
 - Command, run in `web/core`:
   `find . -name '*Test.php' -print0 | xargs -0 perl -0777 -ne 'while (m{/\*\*\s*\n\s*\*\s+(\S+)(?:(?!\*/).)*\*/\s*\n(?:\s*#\[[^\n]*\n)*\s*public function test}gs) { print "$1\n" }' | sort | uniq -c | sort -rn`
+
+### Order of `__construct()` and `create()`
+
+- Form: `__construct()` first, then `create()`, as in
+  `core/modules/navigation/src/Plugin/TopBarItem/PageActions.php:43,56` and
+  `core/modules/rest/src/Plugin/ResourceBase.php:57,66`.
+- Standard: none.
+- Count: core 11.5.0, test code excluded, classes with
+  `create(ContainerInterface` and `__construct()`: 352 to 22.
+- Command, run in `web/core`:
+  `grep -rl 'public static function create(ContainerInterface' lib modules --include=*.php | grep -vi /tests/ | while read f; do k=$(grep -n 'public function __construct(' "$f" | head -1 | cut -d: -f1); c=$(grep -n 'public static function create(ContainerInterface' "$f" | head -1 | cut -d: -f1); [ -n "$k" ] && { [ "$k" -lt "$c" ] && echo construct || echo create; }; done | sort | uniq -c`
+
+### Docblock on a constructor with promoted properties
+
+- Form: no docblock, as in
+  `core/modules/field/src/Plugin/Validation/Constraint/NoFieldItemsExistWithHigherCardinalityValidator.php:38`
+  and `core/modules/locale/src/Hook/LocaleCronHooks.php:21`, both added in 2026.
+  A docblock is added only for what the signature does not say, such as a
+  parameter that needs an explanation.
+- Standard: optional since
+  https://git.drupalcode.org/project/coding_standards/-/work_items/2140961
+  (closed 2023-08-29);
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#classes-and-namespaces
+  says "All classes and all of their methods (including private methods but
+  excluding constructors) must be documented". Coder does not require a
+  constructor docblock (https://www.drupal.org/project/coder/issues/3400560).
+- Count: core 12.0-dev (`main`, 2026-12-04), test code excluded, constructors
+  with at least one promoted parameter in files added since 2023-08-29: 260
+  without a docblock to 192 with; in files added since 2026-03-03, 73 to 27. All
+  of core, older code included, has 446 to 1212.
+- Command, from a core checkout:
+  `git log --diff-filter=A --since=2023-08-29 --name-only --format= -- 'core/lib/*.php' 'core/modules/*.php' | grep -v -e /tests/ -e /Tests/ | sort -u | while read f; do [ -f "$f" ] && printf '%s\0' "$f"; done | xargs -0 perl -0777 -ne 'while (m{((?:/\*\*(?:(?!\*/).)*\*/\s*)?)(?:\#\[[^\n]*\n\s*)*(?:public|protected|private)\s+function\s+__construct\s*\(((?:[^()]|\((?2)\))*)\)}gs) { ($d, $p) = ($1, $2); next unless grep { /^\s*(?:#\[[^\]]*\]\s*)*(?:public|protected|private|readonly)\b/ } split /,(?![^()\[]*[)\]])/, $p; print $d ne "" ? "docblock\n" : "none\n" }' | sort | uniq -c`
+
+### Description of an `@throws` tag
+
+- Form: the exception class on the `@throws` line, and on the next line,
+  indented by two spaces, a sentence that says when the exception is thrown, as
+  in `core/lib/Drupal/Core/Entity/EntityStorageInterface.php:106-107`. Leave the
+  description out only when the class name already says it.
+- Standard:
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#throws-thrown-exceptions
+  says "Put explanations in starting on the next line, but only if they tell you
+  something useful that is not conveyed by the name of the class."
+- Count: core 11.5.0, test code excluded: 728 of 943 `@throws` tags have a
+  description.
+- Command, run in `web/core`:
+  `find lib modules -name '*.php' -not -path '*/tests/*' -not -path '*/Tests/*' -print0 | xargs -0 cat | perl -ne 'if ($p) { $t++; $d++ if /^\s*\*\s{3}\S/; $p = 0 } $p = 1 if /^\s*\*\s*\@throws\s/; END { print "$d of $t\n" }'`
