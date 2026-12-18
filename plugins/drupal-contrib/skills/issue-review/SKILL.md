@@ -91,11 +91,12 @@ on the local site.
    (`state::needsWork` on a work item). When it finds no problem, it sets RTBC
    (`state::rtbc`) only after a complete review and test, per drupal.org's
    [review task](https://www.drupal.org/community/contributor-guide/task/review-a-patch-or-merge-request):
-   the issue summary is current, every discussion thread is resolved, the
-   pipeline passes, each `Needs …` tag is done, and the review says what was
-   reviewed and tested. A review that is not complete leaves Needs review. The
-   status is set on approval of the developer; on a work item, a contributor
-   sets it per [Comments](../issue-development/SKILL.md#comments) in
-   issue-development.
+   the issue title and summary describe the change as it will be merged
+   (drupal.org builds the commit message from the title), every discussion
+   thread is resolved, the pipeline passes, each `Needs …` tag is done, and the
+   review says what was reviewed and tested. A review that is not complete
+   leaves Needs review. The status is set on approval of the developer; on a
+   work item, a contributor sets it per
+   [Comments](../issue-development/SKILL.md#comments) in issue-development.
 5. Once the review is posted and the developer asks for the changes, make them
    with `drupal-contrib:issue-development`.
