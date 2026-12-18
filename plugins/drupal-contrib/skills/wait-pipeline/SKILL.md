@@ -43,8 +43,10 @@ that issue's fork. When it is closed, ask the developer.
 On 4, the pushed commit gets no pipeline of its own: wait for the pipeline of
 the newer push instead.
 
-Done when the script exits with 0. On 1, read the failing jobs:
+Done when the script exits with 0. On 1, read the failing jobs of the project in
+the pipeline URL the script prints; for a merge request from an issue fork, that
+is the fork, `issue/<project>-<number>`:
 
 ```sh
-GITLAB_HOST=git.drupalcode.org glab api 'projects/<path with / as %2F>/pipelines/<id>/jobs?scope[]=failed'
+GITLAB_HOST=git.drupalcode.org glab api 'projects/<pipeline project with / as %2F>/pipelines/<id>/jobs?scope[]=failed'
 ```

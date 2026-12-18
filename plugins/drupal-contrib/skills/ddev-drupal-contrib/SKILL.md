@@ -53,12 +53,15 @@ project tracks is changed.
    ```sh
    printf '%s\n' '# ddev-drupal-contrib' /.ddev/ /web/ /vendor/ /recipes/ \
      /.editorconfig /.gitattributes /.gitignore \
+     /phpstan.neon /phpstan-baseline.neon /phpcs.xml.dist \
      >> "$(git rev-parse --git-common-dir)/info/exclude"
    ```
 
    `ddev poser` scaffolds core's `.editorconfig`, `.gitattributes` and
    `recipes/` into the checkout root, and `ddev symlink-project` writes a
-   `.gitignore` when the project has none. Leave out any of these paths the
+   `.gitignore` when the project has none. `ddev phpstan` writes `phpstan.neon`
+   and `phpstan-baseline.neon`, and `ddev phpcs` and `ddev phpcbf` write
+   `phpcs.xml.dist`, when the project has none. Leave out any of these paths the
    project tracks; an exclude has no effect on tracked files. Skip the step when
    the exclude file already holds these lines, as for a worktree of a clone that
    has a site.

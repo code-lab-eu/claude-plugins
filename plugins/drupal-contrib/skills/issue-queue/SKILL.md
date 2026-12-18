@@ -13,16 +13,16 @@ reviews every draft before it is filed.
 - Find where the project's issue queue lives:
 
   ```sh
-  curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' \
+  curl -sL -o /dev/null -w '%{url_effective}\n' \
     https://www.drupal.org/project/issues/<project>
   ```
 
-  A 301 to `https://git.drupalcode.org/project/<project>/-/work_items` means the
-  queue is migrated to GitLab work items: every step below applies. A 200 means
-  it is still on drupal.org: search it there, draft the issue, and the developer
-  files it. Search with WebFetch on
-  `https://www.drupal.org/project/issues/<project>?text=<term>&status=All`, and
-  retry a 503 or a timeout. Do not use `curl` for the search: it gets a "Client
+  `https://git.drupalcode.org/project/<project>/-/work_items` means the queue is
+  migrated to GitLab work items: every step below applies. Any other URL, such
+  as `https://classic.drupal.org/project/issues/<project>`, means it is still on
+  drupal.org: search it there, draft the issue, and the developer files it.
+  Search with WebFetch on that URL with `?text=<term>&status=All`, and retry a
+  503 or a timeout. Do not use `curl` for the search: it gets a "Client
   Challenge" page with HTTP 200 and no results. That search returns nothing for
   a term joined by `.` or `-`, such as `toolbar-tray`: search the bare word,
   `tray`.

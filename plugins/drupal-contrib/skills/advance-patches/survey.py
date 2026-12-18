@@ -86,11 +86,12 @@ def text(html):
 def queue(project):
     """Return "gitlab" for a queue migrated to work items, else "drupal.org"."""
     result = subprocess.run(
-        ["curl", "-s", "-o", "/dev/null", "-w", "%{http_code}",
+        ["curl", "-sL", "-o", "/dev/null", "-w", "%{url_effective}",
          f"{DORG}/project/issues/{project}"],
         capture_output=True, text=True,
     )
-    return "gitlab" if result.stdout == "301" else "drupal.org"
+    migrated = result.stdout.startswith("https://git.drupalcode.org/")
+    return "gitlab" if migrated else "drupal.org"
 
 
 def dorg_issue(number):
