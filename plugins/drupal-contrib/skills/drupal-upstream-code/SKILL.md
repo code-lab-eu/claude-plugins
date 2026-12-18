@@ -41,7 +41,10 @@ fix only one problem", in "the simplest way possible". Code the issue does not
 need stays as it is: existing code is not moved into a shared trait or helper. A
 few lines used in one place stay at that place, without a helper, trait or class
 around them. Other improvements go in a follow-up issue, filed with
-`drupal-contrib:issue-queue`.
+`drupal-contrib:issue-queue`. A bug found during the work, such as one the
+change's new tests expose, goes in an issue of its own, filed the same way and
+merged before the change that needs it: a refactoring then changes no behaviour,
+and its tests show that.
 
 ## Report the precedents
 
