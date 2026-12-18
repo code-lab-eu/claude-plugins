@@ -119,3 +119,19 @@ report.
   `\* @param array \$`, `\* @param array<`, `\* @param array\{`,
   `/\*\* @var [\w\\]+\[\] \$`, `/\*\* @var list<`, `/\*\* @var array<` and
   `/\*\* @var array\{`.
+
+### Summary line of a test method docblock
+
+- Form: "Tests" and what the method tests, such as "Tests the langcode argument
+  of entityById and entityByUuid.", as in
+  `core/tests/Drupal/KernelTests/Core/Entity/ContentEntityCacheTest.php:53`.
+- Standard: the third person verb only;
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/#classes-and-namespaces
+  says "Use a third person verb to start the summary of a class, interface, or
+  method." The PHPUnit tests section and https://www.drupal.org/node/2116043 do
+  not name the verb for a test method.
+- Count: core 11.5.1, docblocks directly before a `public function test` method
+  in `*Test.php` files: "Tests" 9402 of 10718, then "Test" 342, "Confirms" 140,
+  "Ensures" 139, "Checks" 85, "Ensure" 70, "Verifies" 61.
+- Command, run in `web/core`:
+  `find . -name '*Test.php' -print0 | xargs -0 perl -0777 -ne 'while (m{/\*\*\s*\n\s*\*\s+(\S+)(?:(?!\*/).)*\*/\s*\n(?:\s*#\[[^\n]*\n)*\s*public function test}gs) { print "$1\n" }' | sort | uniq -c | sort -rn`
