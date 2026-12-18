@@ -31,12 +31,17 @@ a pipeline other than that one on the pushed commit, until it ends.
    script prints the pipeline's id, status, commit and URL. It exits with 0 for
    `success`, 1 for another end status, and 2 when the pipeline does not end
    within an hour. It exits with 3 when the merge request is merged or closed
-   first, and prints its iid, state, commit and URL.
+   first, and prints its iid, state, commit and URL. It exits with 4 when a
+   later push replaces the pushed commit on the merge request, and prints its
+   iid, the new commit and its URL.
 
 On 3, a commit pushed after the merge or the closing is on no merge request.
 When the merge request is merged, file a follow-up issue with
 `drupal-contrib:issue-queue` and move the commits to a branch from the target in
 that issue's fork. When it is closed, ask the developer.
+
+On 4, the pushed commit gets no pipeline of its own: wait for the pipeline of
+the newer push instead.
 
 Done when the script exits with 0. On 1, read the failing jobs:
 
