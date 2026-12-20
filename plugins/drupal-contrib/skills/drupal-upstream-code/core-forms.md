@@ -182,3 +182,24 @@ report.
   description.
 - Command, run in `web/core`:
   `find lib modules -name '*.php' -not -path '*/tests/*' -not -path '*/Tests/*' -print0 | xargs -0 cat | perl -ne 'if ($p) { $t++; $d++ if /^\s*\*\s{3}\S/; $p = 0 } $p = 1 if /^\s*\*\s*\@throws\s/; END { print "$d of $t\n" }'`
+
+### Comment that suppresses a PHPStan error
+
+- Form: `// @phpstan-ignore <identifier>` on the line before the statement, with
+  no reason in parentheses, as in `core/includes/common.inc:296`
+  (`// @phpstan-ignore function.deprecated`). Before a function, the comment
+  sits between its docblock and the function, as in
+  `core/modules/system/system.module:330`; the 3 comments in that position in
+  core are `// @phpstan-ignore-next-line`, all for the same deprecation, and the
+  identifier form is used there too, because `-next-line` suppresses every error
+  on the line.
+- Standard: none;
+  https://project.pages.drupalcode.org/coding_standards/php/documentation/ names
+  PHPStan only for the PHPDoc type syntax, not for ignore comments.
+- Count: core 11.5.0, test code excluded: `// @phpstan-ignore <identifier>` 46
+  to 10 `// @phpstan-ignore-next-line`, 0 `// @phpstan-ignore-line`, 0 with a
+  parenthesised reason.
+- Command, from a site root with core in `web/core`, once per pattern:
+  `rg --no-ignore -c -e '// @phpstan-ignore [a-zA-Z]' web/core --glob '*.php' --glob '*.module' --glob '*.inc' --glob '*.install' --glob '!**/tests/**' --glob '!**/Tests/**' | awk -F: '{s+=$2} END{print s+0}'`;
+  the other patterns are `// @phpstan-ignore-next-line`,
+  `// @phpstan-ignore-line` and `// @phpstan-ignore [a-zA-Z][^ ]* \(`.
