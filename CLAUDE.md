@@ -11,7 +11,9 @@ A plugin marketplace: `.claude-plugin/marketplace.json` lists the plugins under
   before reporting the work or staging it.
 - Bump `version` in a plugin's `.claude-plugin/plugin.json` once per completed
   piece of work, such as a pull request or a finished task on `master`, not per
-  commit; installed copies only update on a new version.
+  commit; installed copies only update on a new version. Each commit holds one
+  change; a request with several independent changes, such as a wrap-up from
+  another session, is several commits, and the version bump goes in the last.
 - The descriptions in `marketplace.json`, `plugin.json` and skill frontmatter,
   and `README.md`, state the purpose of each plugin and component, one short
   sentence per component. Change them only when a component is added or removed
