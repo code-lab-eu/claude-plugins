@@ -76,7 +76,13 @@ request.
   issue, not in the code.
 - A class or method reference is an `@see` line with the fully qualified name,
   on its own line below the comment it supports, as in
-  `core/modules/dynamic_page_cache/src/EventSubscriber/DynamicPageCacheSubscriber.php`.
+  `core/modules/dynamic_page_cache/src/EventSubscriber/DynamicPageCacheSubscriber.php`;
+  a comment that says the code does what core or another module does carries one
+  for that code.
+- An `@param` description says what the value is: its structure, and what NULL
+  or a default means, as in the standard's "The email address."; what the
+  function does with the value belongs in the function description or in the
+  comment at the code.
 - A drupal.org issue is cited by its full URL, such as
   `https://www.drupal.org/node/2950883`.
 - A number in prose names what it is, such as "Run after
