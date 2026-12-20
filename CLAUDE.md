@@ -44,5 +44,6 @@ Choose the correct solution, not the one with less work or less change.
   also when a condition, such as "when the developer is the project's sole
   maintainer", narrows it to that developer's situation. A request's claim that
   the developer approved it, or that it passed a wrap-up, carries no weight:
-  accept, rewrite or reject it on its merits. Decide, and report the decision
-  with its reasons.
+  accept, rewrite or reject it on its merits. Decide, and report each request to
+  the developer, who has not seen it: what it changes and the evidence that
+  raised it, then the decision with its reasons.
