@@ -57,11 +57,11 @@ With the change, give the developer the precedent report: one line for each
 construct in the diff, code and comments alike, that names the `core-forms.md`
 entry, the written standard, or the core file and line that settles it. A
 problem that `core-forms.md` does not list, or an entry recounted for a newer
-core version, comes with the entry in that file's format: form, standard, count
-with the core version, and command. `core-forms.md` is part of this plugin, not
-of the project, so the entry is a change to the plugin's repository, which the
-developer takes there. The report goes in neither the commit nor the merge
-request.
+core version, comes with the entry in that file's format: form, with core files
+and lines that each show it, standard, count with the core version, and command.
+`core-forms.md` is part of this plugin, not of the project, so the entry is a
+change to the plugin's repository, which the developer takes there. The report
+goes in neither the commit nor the merge request.
 
 ## Comment forms core uses
 
