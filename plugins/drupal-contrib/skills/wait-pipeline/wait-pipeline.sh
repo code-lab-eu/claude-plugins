@@ -42,7 +42,10 @@ while ((SECONDS < deadline)); do
   if line=$(glab api "projects/${project}/merge_requests/${iid}" |
     python3 -I -c '
 import json, sys
-mr = json.load(sys.stdin)
+try:
+    mr = json.load(sys.stdin)
+except json.JSONDecodeError:
+    sys.exit(1)
 pipeline = mr.get("head_pipeline") or {}
 print(mr["state"], mr["web_url"], mr["sha"], pipeline.get("id", "-"),
       pipeline.get("status", "-"), pipeline.get("web_url", "-"))
