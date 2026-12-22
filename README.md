@@ -101,8 +101,11 @@ core uses.
 | `drupal-contrib:issue-review` skill | Reviews the merge request of a drupal.org issue. |
 | `drupal-contrib:wait-pipeline` skill | Waits for a merge request's pipeline after a push. |
 | `drupal-contrib:advance-patches` skill | Advances the upstream issues behind a Drupal project's composer patches. |
+| `drupal-contrib:create-release` skill | Creates a release of a contrib project. |
 
-Requires DDEV, and `glab` for the issue skills.
+Requires DDEV, and `glab` for the issue and release skills. With the
+chrome-devtools-mcp plugin installed, `create-release` fills the release form in
+the browser.
 
 ### grilling
 
