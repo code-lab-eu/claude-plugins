@@ -95,7 +95,10 @@ Comments are posted under the developer's account; see [Comments](#comments).
 
    When the issue has a merge request, switch to its source branch with
    `git switch <branch>`, which creates the local branch, tracking the fork's,
-   when it does not exist yet.
+   when it does not exist yet. When the branch does not hold the target's head,
+   because `git merge-base --is-ancestor FETCH_HEAD <project>-<number>/<branch>`
+   fails, bring it up to date before any change or test, per
+   [Update to the target](#update-to-the-target).
 
    Without a merge request, look for a fork branch that starts with `<number>-`.
    Such a branch is usable as it is when it holds no commit that is not on the
@@ -137,14 +140,15 @@ Comments are posted under the developer's account; see [Comments](#comments).
    ```sh
    git fetch <project>-<number>
    git rebase --rebase-merges --autostash <project>-<number>/<branch>
-   git log --oneline <project>-<number>/<branch>..HEAD
+   git log --oneline --first-parent <project>-<number>/<branch>..HEAD
    git push <project>-<number> <branch>
    ```
 
    The rebase moves only the commits that are not on the fork yet, and `git log`
    lists exactly those. `--rebase-merges` keeps a merge of the target branch as
    a merge; without it, the rebase replays the target's commits onto the branch.
-   Uncommitted changes the developer keeps in the tree are stashed for the
+   `--first-parent` lists such a merge without the target's commits it brings
+   in. Uncommitted changes the developer keeps in the tree are stashed for the
    rebase and come back after it.
 7. Verify: the push is accepted. `! [rejected]` with `fetch first` means the
    fork moved: repeat step 6. "You are not allowed to push code to this project"
@@ -214,13 +218,32 @@ Comments are posted under the developer's account; see [Comments](#comments).
    The step is done when the pipeline succeeds and the result of its
    `test-only changes` job, when the job is needed, is reported.
 
+## Update to the target
+
+Commits on the target branch can invalidate a merge request without conflicting
+with it, so a merge request that is behind its target is updated before it is
+changed or tested. The update is pushed: it saves everyone who works on the
+merge request from doing it again. Merge the target into the branch, which keeps
+the commits on the fork as they are:
+
+```sh
+git fetch <project>-<number>
+git fetch git@git.drupal.org:project/<project>.git <target>
+git switch <branch>
+git merge --ff-only <project>-<number>/<branch>
+git merge --no-edit FETCH_HEAD
+```
+
+Then push per step 6 and follow step 9. When the merge stops on a conflict, run
+`git merge --abort` and [reroll](#reroll) instead.
+
 ## Reroll
 
 When the merge request conflicts with its target branch, rebase the branch onto
 the target and push it with a lease on the head you fetched, per drupal.org's
 [Rebase a merge request](https://www.drupal.org/docs/develop/git/using-gitlab-to-contribute-to-drupal/rebase-a-merge-request).
 A merge request that is only behind its target, without a conflict, is not
-rebased.
+rebased but [updated](#update-to-the-target).
 
 ```sh
 git fetch <project>-<number>

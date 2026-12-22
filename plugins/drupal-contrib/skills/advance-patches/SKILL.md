@@ -235,10 +235,10 @@ disqualify someone from marking the issue RTBC" on an issue with several authors
 and reviewers. The developer's part per issue decides what we may do:
 
 - **Minor work** keeps the developer a reviewer: a reroll whose conflict
-  resolutions keep the behaviour, coding standards, static analysis, typo and
-  documentation fixes, and turning a patch into a merge request unchanged. This
-  follows community practice; the documentation names no such list. The review
-  that sets RTBC names this work.
+  resolutions keep the behaviour, an update to the target branch, coding
+  standards, static analysis, typo and documentation fixes, and turning a patch
+  into a merge request unchanged. This follows community practice; the
+  documentation names no such list. The review that sets RTBC names this work.
 - **Substantive work** makes the developer an author: any change to behaviour,
   tests or API. The main author of the change sets Needs review, never RTBC.
 - After our review set Needs work, the fixes are the author's. Changing them

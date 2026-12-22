@@ -10,12 +10,13 @@ on the local site.
 
 ## Before you start
 
-- The checkout is on the merge request's branch: steps 1 and 3 of
-  `drupal-contrib:issue-development` read the issue and fetch the branch. A
-  merge request that conflicts with its target is rerolled first, per
-  `drupal-contrib:issue-development` *Reroll*. One that is only behind its
-  target is tested with the target merged into the local branch, which is not
-  pushed.
+- The checkout is on the merge request's branch, and the branch holds the
+  target's head: steps 1 and 3 of `drupal-contrib:issue-development` read the
+  issue, fetch the branch and push the target merged into it, per its
+  *Update to the target*. A merge request that conflicts with its target is
+  rerolled instead, per its *Reroll*. The review tests the branch once the
+  pipeline of that push has ended; a failure the target's latest pipeline does
+  not have is a finding.
 - The local site runs the project's tests: from
   `drupal-contrib:ddev-drupal-core` for Drupal core, from
   `drupal-contrib:ddev-drupal-contrib` for any other project. In a
@@ -72,7 +73,7 @@ on the local site.
 
    Review the merge request as it is now, without mentioning changes you plan to
    push. Anchor each thread on a line of the merge request's latest version,
-   read again after any rebase; the line numbers of a local merge or checkout
+   read again after any update or reroll; the line numbers of a local checkout
    differ. Post a thread with a JSON position on the discussions endpoint, from
    that version's `base_commit_sha`, `start_commit_sha` and `head_commit_sha`
    (`.../merge_requests/<iid>/versions`): `new_line` for an added line,
