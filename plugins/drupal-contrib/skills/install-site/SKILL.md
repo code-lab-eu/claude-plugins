@@ -7,7 +7,8 @@ description: Installs Drupal, with Drush, in a contrib checkout that has a ddev-
 
 The checkout has a ddev-drupal-contrib setup: `.ddev/config.contrib.yaml` exists
 and `ddev poser` has run. Without one, set it up first with
-`drupal-contrib:ddev-drupal-contrib`. As there, nothing the project tracks
+`drupal-contrib:ddev-drupal-contrib`; update one from an earlier task first, per
+that skill's *Update an existing site*. As there, nothing the project tracks
 changes in the end.
 
 ## Before you start

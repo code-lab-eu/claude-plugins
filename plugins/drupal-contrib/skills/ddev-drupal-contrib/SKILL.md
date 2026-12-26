@@ -1,6 +1,6 @@
 ---
 name: ddev-drupal-contrib
-description: Sets up a local DDEV site for a checkout of a Drupal contrib module or theme, such as a drupal.org issue fork, with the ddev-drupal-contrib add-on, keeping every file it creates out of the project's repository. Use when starting work on a contrib project checkout that has no local site yet, or when asked to set up ddev-drupal-contrib.
+description: Sets up or updates the local DDEV site of a checkout of a Drupal contrib module or theme, such as a drupal.org issue fork, with the ddev-drupal-contrib add-on, keeping every file it creates out of the project's repository. Use when starting work on a contrib project checkout, with or without a local site, or when asked to set up ddev-drupal-contrib.
 ---
 
 # Set up ddev-drupal-contrib in a contrib checkout
@@ -87,11 +87,22 @@ project tracks is changed.
    - A test of the project passes, e.g. `ddev phpunit tests/src/Kernel`, with
      the path relative to the checkout root. When the project has no
      `phpunit.xml(.dist)`, CI uses core's configuration, which fails on warnings
-     and risky tests: add it after the path, as in
-     `ddev phpunit tests/src/Kernel -c web/core/phpunit.xml.dist`. The add-on's
-     `phpunit` command reads only its first argument as the path; with `-c`
-     first, it also runs `web/modules/custom`, which holds the symlinked
-     project, so every test runs twice.
+     and risky tests: add it, as in
+     `ddev phpunit tests/src/Kernel -c web/core/phpunit.xml.dist`.
+
+## Update an existing site
+
+CI installs the newest versions that `composer.json` allows, and the add-on's
+commands download the current scripts of CI, which an older release of the
+add-on can fail on. A site built earlier can therefore give other results than
+CI. At the start of each task that uses the site, and when a switch to another
+branch or a merge changes `composer.json`, repeat steps 1 to 4 with the site's
+current project name. In step 4, `git status --porcelain` lists no file that it
+did not list before the update.
+
+`ddev poser` removes Drush and every other package `drupal-contrib:install-site`
+added: when the task needs the installed site or one of these packages, run that
+skill after the update.
 
 ## Never
 

@@ -91,11 +91,13 @@ git push origin FETCH_HEAD:refs/heads/<branch>
 When the push is refused, the fork's branch has commits of its own: stop and ask
 the developer.
 
-Tests run with the project's own tooling. When the clone has no local site yet
-and the drupal-contrib plugin is installed, set one up with
-`drupal-contrib:ddev-drupal-contrib`. When a step needs the site in a browser,
-install a fresh one with `drupal-contrib:install-site`, also after rebuilding
-the site for another branch, and add what the reproduction steps name. In a
+Tests run with the project's own tooling. When the drupal-contrib plugin is
+installed, `drupal-contrib:ddev-drupal-contrib` sets up the local site of a
+clone that has none yet. A ddev-drupal-contrib site that exists already is
+updated first, and rebuilt for another branch, per that skill's
+*Update an existing site*. When a step needs the site in a browser, install a
+fresh one with `drupal-contrib:install-site`, also after rebuilding the site for
+another branch, and add what the reproduction steps name. In a
 ddev-drupal-contrib site, run `ddev symlink-project` when the checkout root
 gains a file or directory, by an edit or a switch to another branch: the add-on
 links each top-level item on its own, and only `ddev start` relinks.

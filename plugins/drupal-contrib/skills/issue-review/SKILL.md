@@ -19,7 +19,8 @@ on the local site.
   not have is a finding.
 - The local site runs the project's tests: from
   `drupal-contrib:ddev-drupal-core` for Drupal core, from
-  `drupal-contrib:ddev-drupal-contrib` for any other project. In a
+  `drupal-contrib:ddev-drupal-contrib` for any other project, where a site that
+  exists already is updated first, per its *Update an existing site*. In a
   ddev-drupal-contrib site, run `ddev symlink-project` when the checkout root
   gains a file or directory, by an edit or a switch to another branch: the
   add-on links each top-level item on its own, and only `ddev start` relinks.

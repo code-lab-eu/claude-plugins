@@ -32,9 +32,8 @@ show the comment as a draft first.
       `workflow.md`. Check out the merge request's branch detached, and merge
       the up-to-date target branch into it locally, so that the review tests the
       fix on the code it will be applied to. A conflict is a finding. Rebuild
-      the local site for the branch, with `ddev poser` in a ddev-drupal-contrib
-      setup, and install it fresh, as described under Environment in
-      `workflow.md`.
+      the local site for the branch and install it fresh, as described under
+      Environment in `workflow.md`.
    2. Run the project's tests on this checkout and on the target branch. The
       step is done when every failure, there and in the pipeline, has its cause:
       the change, the target branch, or the merge request's outdated base that
