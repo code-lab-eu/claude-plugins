@@ -44,7 +44,13 @@ reviews every draft before it is filed.
 
    Report each match with its number, title, state and version label. A closed
    match may have fixed the problem on another branch: a change that ports it is
-   a backport of that issue. The step is done when every term is searched.
+   a backport of that issue. An open match covers the problem when its proposed
+   resolution includes the fix, also when it does not mention the problem
+   itself. The work then belongs in that issue: instead of a new issue, draft a
+   comment on it with the new facts, per
+   [Comments](../issue-development/SKILL.md#comments) in issue-development. The
+   step is done when every term is searched and every open match is read and
+   judged this way.
 2. Draft the issue in Drupal's issue summary template, in the format, with the
    disclosure and the code references that
    [Comments](../issue-development/SKILL.md#comments) in issue-development
