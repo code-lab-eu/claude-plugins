@@ -16,9 +16,11 @@ A plugin marketplace: `.claude-plugin/marketplace.json` lists the plugins under
   another session, is several commits, and the version bump goes in the last.
 - The descriptions in `marketplace.json`, `plugin.json` and skill frontmatter,
   and `README.md`, state the purpose of each plugin and component, one short
-  sentence per component. Change them only when a component is added or removed
-  or its purpose changes; details, such as what a skill's body covers, live in
-  the component.
+  sentence per component. Change them only when a component is added, removed,
+  renamed or replaced, never because an existing one does something more. A
+  skill's frontmatter also changes when the situations that should load the
+  skill change. Details, such as what a skill's body covers, live in the
+  component.
 - Future work goes in `docs/roadmap.md`.
 - The plugins' users are experienced developers: a skill step that tells them
   what they already know wastes their time and costs the project their
