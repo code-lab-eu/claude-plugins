@@ -90,7 +90,11 @@ reviews every draft before it is filed.
      --label '<labels>' --no-editor --yes
    ```
 
-   The command prints the work item's URL. Report it.
+   The command prints the work item's URL. Report it. When the developer is not
+   a member of the project, GitLab files the issue without the labels and
+   reports no error: read them back with `glab issue view`, and set missing ones
+   with `/do:label`, per [Comments](../issue-development/SKILL.md#comments) in
+   issue-development.
 
 ## After the merge
 
@@ -110,7 +114,9 @@ to act, such as `requested_changes`.
 
 A merge request with `Closes #<number>` closes the work item when it is merged,
 but leaves its `state::` label. When the developer asks, replace that label,
-whichever it is, with `state::fixed`. Read the item's labels first:
+whichever it is, with `state::fixed`; below the Planner role, with the drupalbot
+commands under [Comments](../issue-development/SKILL.md#comments) in
+issue-development. Read the item's labels first:
 
 ```sh
 GITLAB_HOST=git.drupalcode.org glab issue view <number> -R project/<project>

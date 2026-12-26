@@ -357,18 +357,23 @@ GITLAB_HOST=git.drupalcode.org glab issue note <number> -R project/<project> \
 The command prints the comment's URL. Report it. On an issue on drupal.org, the
 developer posts it: drupal.org has no API to post a comment or change an issue.
 
-On a work item, only a project member may change its labels or its description
-directly; anyone else gets a 403, in the web interface as well. A contributor
-changes the `state::` label with a drupalbot command in a comment, posted the
-same way, such as for Needs review:
+Changing the labels of an existing work item takes the Planner role or higher on
+the project. Below that role, the author and the assignees can still change the
+title and the description, but GitLab ignores their label changes without an
+error; anyone else gets a 403 for all of them. What the developer's role does
+not allow, a
+[drupalbot command](https://www.drupal.org/drupalorg/gitlab-custom-commands) in
+a comment does, posted the same way. The label commands take labels of every
+kind, several at once:
 
 ```
-/do:label ~state::needsReview
+/do:label ~state::needsReview ~category::bug ~"Needs tests"
 /do:unlabel ~state::needsWork
 ```
 
-A contributor puts a proposed description change in a comment for the
-maintainer.
+`/do:description` replaces the whole description with everything that follows it
+in the comment. Post it as a comment of its own, followed by the current
+description with the change made in it.
 
 ## Never
 
